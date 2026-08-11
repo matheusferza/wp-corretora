@@ -1107,59 +1107,110 @@ h1, h2, h3, h4, .cv-font-serif {
     margin-bottom: var(--cv-space-8);
 }
 
-/* Integração dos estilos de botão do tema (.cv-btn--gold / .cv-btn--ghost) nos blocos nativos Gutenberg (wp:button) */
-.cv-page-content .wp-block-button__link.cv-btn--gold,
-.cv-page-content .wp-block-button.cv-btn--gold .wp-block-button__link {
-    background-color: var(--cv-gold-main) !important;
-    color: #FFFFFF !important;
-    border: 1px solid var(--cv-gold-main) !important;
+/* Integração dos estilos de botão do tema (.cv-btn) em blocos Gutenberg (.wp-block-button / .wp-block-button__link)
+   Sem !important — usa especificidade composta (0,3,2) para se sobressair sobre as regras do Gutenberg.
+   Transições explícitas e sincronizadas para evitar flashes de texto invisível durante o hover. */
+.wp-block-button.cv-btn--primary .wp-block-button__link,
+.wp-block-button .wp-block-button__link.cv-btn--primary,
+.cv-page-content .wp-block-button .wp-block-button__link.cv-btn--primary,
+.cv-page-content .wp-block-button.cv-btn--primary .wp-block-button__link {
+    background-color: var(--cv-purple-main);
+    color: #FFFFFF;
+    border: 1px solid var(--cv-purple-main);
     border-radius: var(--cv-radius-sm);
     font-family: var(--cv-font-sans);
     font-weight: 600;
     letter-spacing: 0.04em;
     font-size: 0.875rem;
     text-transform: uppercase;
-    text-decoration: none !important;
+    text-decoration: none;
     padding: var(--cv-space-4) var(--cv-space-8);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    transition: all var(--cv-transition);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color var(--cv-transition), color var(--cv-transition), border-color var(--cv-transition), transform var(--cv-transition), box-shadow var(--cv-transition);
 }
 
-.cv-page-content .wp-block-button__link.cv-btn--gold:hover,
-.cv-page-content .wp-block-button.cv-btn--gold .wp-block-button__link:hover {
-    background-color: #9D742B !important;
-    border-color: #9D742B !important;
-    color: #FFFFFF !important;
+.wp-block-button.cv-btn--primary .wp-block-button__link:hover,
+.wp-block-button .wp-block-button__link.cv-btn--primary:hover,
+.cv-page-content .wp-block-button .wp-block-button__link.cv-btn--primary:hover,
+.cv-page-content .wp-block-button.cv-btn--primary .wp-block-button__link:hover {
+    background-color: var(--cv-purple-deep);
+    border-color: var(--cv-purple-deep);
+    color: var(--cv-gold-light);
     transform: translateY(-2px);
     box-shadow: var(--cv-shadow);
 }
 
-.cv-page-content .wp-block-button__link.cv-btn--ghost,
-.cv-page-content .wp-block-button.cv-btn--ghost .wp-block-button__link {
-    background-color: transparent !important;
-    color: var(--cv-purple-deep) !important;
-    border: 1px solid var(--cv-purple-deep) !important;
+.wp-block-button.cv-btn--gold .wp-block-button__link,
+.wp-block-button .wp-block-button__link.cv-btn--gold,
+.cv-page-content .wp-block-button .wp-block-button__link.cv-btn--gold,
+.cv-page-content .wp-block-button.cv-btn--gold .wp-block-button__link {
+    background-color: var(--cv-gold-main);
+    color: #FFFFFF;
+    border: 1px solid var(--cv-gold-main);
     border-radius: var(--cv-radius-sm);
     font-family: var(--cv-font-sans);
     font-weight: 600;
     letter-spacing: 0.04em;
     font-size: 0.875rem;
     text-transform: uppercase;
-    text-decoration: none !important;
+    text-decoration: none;
     padding: var(--cv-space-4) var(--cv-space-8);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    transition: all var(--cv-transition);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color var(--cv-transition), color var(--cv-transition), border-color var(--cv-transition), transform var(--cv-transition), box-shadow var(--cv-transition);
 }
 
-.cv-page-content .wp-block-button__link.cv-btn--ghost:hover,
-.cv-page-content .wp-block-button.cv-btn--ghost .wp-block-button__link:hover {
-    background-color: var(--cv-purple-deep) !important;
-    color: #FFFFFF !important;
+.wp-block-button.cv-btn--gold .wp-block-button__link:hover,
+.wp-block-button .wp-block-button__link.cv-btn--gold:hover,
+.cv-page-content .wp-block-button .wp-block-button__link.cv-btn--gold:hover,
+.cv-page-content .wp-block-button.cv-btn--gold .wp-block-button__link:hover {
+    background-color: #9D742B;
+    border-color: #9D742B;
+    color: #FFFFFF;
+    transform: translateY(-2px);
+    box-shadow: var(--cv-shadow);
 }
+
+.wp-block-button.cv-btn--ghost .wp-block-button__link,
+.wp-block-button .wp-block-button__link.cv-btn--ghost,
+.cv-page-content .wp-block-button .wp-block-button__link.cv-btn--ghost,
+.cv-page-content .wp-block-button.cv-btn--ghost .wp-block-button__link {
+    background-color: transparent;
+    color: var(--cv-purple-deep);
+    border: 1px solid var(--cv-purple-deep);
+    border-radius: var(--cv-radius-sm);
+    font-family: var(--cv-font-sans);
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    text-decoration: none;
+    padding: var(--cv-space-4) var(--cv-space-8);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color var(--cv-transition), color var(--cv-transition), border-color var(--cv-transition), transform var(--cv-transition), box-shadow var(--cv-transition);
+}
+
+.wp-block-button.cv-btn--ghost .wp-block-button__link:hover,
+.wp-block-button .wp-block-button__link.cv-btn--ghost:hover,
+.cv-page-content .wp-block-button .wp-block-button__link.cv-btn--ghost:hover,
+.cv-page-content .wp-block-button.cv-btn--ghost .wp-block-button__link:hover {
+    background-color: var(--cv-purple-deep);
+    border-color: var(--cv-purple-deep);
+    color: #FFFFFF;
+    transform: translateY(-2px);
+}
+
 
 
 .cv-page-content blockquote {

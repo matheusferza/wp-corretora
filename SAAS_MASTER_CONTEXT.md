@@ -1275,7 +1275,7 @@ Banco:
 AutenticaÃ§Ã£o:
 Storage:
 E-mail:
-WhatsApp:
+WhatsApp: PENDENTE DE VALIDAÃ‡ÃƒO â€” nÃºmero de WhatsApp ainda nÃ£o confirmado pela cliente. Placeholder atual: 554733000000. Substituir em TODOS os locais (header, footer, todas as pÃ¡ginas) assim que a Valdete fornecer o nÃºmero real. (ALTA PRIORIDADE)
 Gateway de pagamento:
 Analytics:
 Error tracking:
@@ -1923,8 +1923,19 @@ av_menu_item_title em inc/helpers.php. Implementação: dois <span> sobrepostos (.
 
 **Diagnóstico e Solução de Problemas:**
 1. **Duplicação de Conteúdo:** Resolvida. A duplicação ocorreu durante a execução da atualização anterior onde o conteúdo foi concatenado. O post_content foi resetado e substituído por uma única ocorrência de cada bloco.
-2. **Link de WhatsApp:** Padronizado para https://wa.me/554733000000, 100% idêntico ao CTA do header (parts/header.php) e footer (parts/footer.php).
+2. **Link de WhatsApp:** PENDENTE DE VALIDAÃ‡ÃƒO: nÃºmero de WhatsApp ainda nÃ£o confirmado pela cliente. Placeholder atual: 554733000000 (idÃªntico ao utilizado no header e footer). Substituir em TODOS os locais assim que a Valdete fornecer o nÃºmero real.
 3. **URL Relativa:** Substituída a URL absoluta hardcoded pelo caminho relativo /contato/ no botão "Enviar mensagem".
 4. **Sintaxe Gutenberg dos Comentários Pendentes:** Os comentários HTML foram encapsulados no wrapper correto (<!-- wp:paragraph --><p><!-- PENDENTE DE VALIDAÇÃO: ... --></p><!-- /wp:paragraph -->), eliminando qualquer risco de erro de bloco inválido no WP-Admin.
 5. **Estilo dos Botões (Opção A Aplicada):** Aplicada a Opção A adicionando className: "cv-btn cv-btn--gold" e cv-btn cv-btn--ghost aos blocos nativos wp:button. Adicionado suporte explícito no ssets/css/main.css garantindo que os botões Gutenberg herdem a identidade visual Boutique (Ouro e Roxo Ghost) com hover e tipografia idênticos ao Hero do site.
 6. **Espaçamento de Seções Pendentes:** Adicionadas regras de respiro em main.css (.cv-page-content p:empty e .cv-page-content h3 + h3), garantindo distância vertical harmoniosa de ~76px entre os headings H3 consecutivos mesmo sem conteúdo visível.
+
+### 2026-08-11 — Correção de Hover em Botões Gutenberg e Documentação do WhatsApp
+
+**1. Hover em Botões Gutenberg (.cv-btn--ghost / .cv-btn--gold / .cv-btn--primary):**
+- **Causa Raiz Exata:** As regras adicionadas anteriormente utilizavam !important apenas em algumas propriedades e não em outras, e utilizavam 	ransition: all genérico. Durante o hover, o navegador transicionava o ackground-color e o color em instantes sutilmente desalinhados, mantendo temporariamente o texto com a mesma cor do fundo (roxo sobre roxo no .cv-btn--ghost).
+- **Correção:** Removida a dependência de !important. Aumentada a especificidade composta de forma natural (ex: .cv-page-content .wp-block-button .wp-block-button__link.cv-btn--ghost), superando as regras nativas do Gutenberg (0,3,2) vs (0,1,1).
+- **Transição Sincronizada:** Declarada transição explícita 	ransition: background-color var(--cv-transition), color var(--cv-transition), border-color var(--cv-transition), transform var(--cv-transition), box-shadow var(--cv-transition); com o mesmo timing  .2s ease para todas as propriedades de cor, garantindo que o texto nunca fique invisível em nenhum frame de transição.
+
+**2. Governança do Número de WhatsApp:**
+- Atualizado o registro no SAAS_MASTER_CONTEXT.md (Seção 31 - Decisões Pendentes e Changelog) explicitando que 554733000000 é um **placeholder temporário não validado** e não o número oficial.
+- Marcado como item de Alta Prioridade para substituição global assim que a cliente fornecer o número real.
