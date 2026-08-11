@@ -1,6 +1,6 @@
 <?php
 /**
- * Enqueue de estilos e scripts do tema.
+ * Enqueue de estilos e scripts do tema — Corretora Val Boutique.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -9,10 +9,10 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 function corretora_val_enqueue_assets() {
 
-    // Google Fonts — Inter
+    // Google Fonts — Cormorant Garamond (Headings) + Montserrat (Body & UI)
     wp_enqueue_style(
         'corretora-val-fonts',
-        'https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap',
+        'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap',
         [],
         null
     );

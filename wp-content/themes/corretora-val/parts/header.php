@@ -1,6 +1,6 @@
 <?php
 /**
- * Header do tema — Corretora Val
+ * Header do tema — Corretora Val Boutique
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -23,7 +23,9 @@ if ( ! defined( 'ABSPATH' ) ) {
     <div class="cv-container cv-header__inner">
 
         <div class="cv-header__logo">
-            <?php cv_logo(); ?>
+            <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="cv-logo" aria-label="<?php esc_attr_e( 'Corretora Val — Início', 'corretora-val' ); ?>">
+                <span class="cv-logo__text">Corretora <span>Val</span></span>
+            </a>
         </div>
 
         <nav class="cv-header__nav" id="cv-nav-primary" aria-label="<?php esc_attr_e( 'Menu principal', 'corretora-val' ); ?>">
@@ -38,11 +40,11 @@ if ( ! defined( 'ABSPATH' ) ) {
         </nav>
 
         <div class="cv-header__actions">
-            <a href="<?php echo esc_url( home_url( '/contato' ) ); ?>" class="cv-btn cv-btn--ghost cv-btn--sm">
-                <?php esc_html_e( 'Contato', 'corretora-val' ); ?>
+            <a href="<?php echo esc_url( home_url( '/administracao' ) ); ?>" class="cv-btn cv-btn--ghost cv-btn--sm">
+                <?php esc_html_e( 'Administração', 'corretora-val' ); ?>
             </a>
-            <a href="<?php echo esc_url( home_url( '/imoveis' ) ); ?>" class="cv-btn cv-btn--primary cv-btn--sm">
-                <?php esc_html_e( 'Ver Imóveis', 'corretora-val' ); ?>
+            <a href="https://wa.me/554733000000" target="_blank" rel="noopener noreferrer" class="cv-btn cv-btn--gold cv-btn--sm">
+                <?php esc_html_e( 'Falar no WhatsApp', 'corretora-val' ); ?>
             </a>
         </div>
 
