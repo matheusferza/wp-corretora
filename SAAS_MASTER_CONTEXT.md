@@ -1895,3 +1895,12 @@ av_menu_item_title em inc/helpers.php. Implementação: dois <span> sobrepostos (.
 **Arquivos alterados:**
 - inc/helpers.php — filtro cv_nav_abbreviate_item_title adicionado.
 - ssets/css/main.css — breakpoints reestruturados; spans de abreviação controlados por CSS.
+
+### 2026-08-11 — Remoção do Breadcrumb em Páginas Institucionais (Reversão)
+
+**Contexto:** O breadcrumb ("Início › Nome da Página") havia sido adicionado anteriormente em page.php. Como o site possui estrutura de navegação plana (todas as páginas são de 1º nível, sem subpáginas), a exibição do breadcrumb era redundante em relação ao menu principal, que já sinaliza visualmente a página ativa via .current-menu-item.
+
+**Ações realizadas:**
+1. **page.php**: Removido o bloco <nav class="cv-breadcrumb">. O H1 renderiza limpo dentro do cv-page-header.
+2. **ssets/css/main.css**: Zerado margin-top do .cv-page-header__title para eliminar o vão que existia abaixo do breadcrumb.
+3. **Decisão de CSS**: As regras .cv-breadcrumb foram mantidas no CSS porém **comentadas**, reservando o componente para reativação futura no caso de inclusão de páginas hierárquicas (ex: Blog > Categoria > Post).

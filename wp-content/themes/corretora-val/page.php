@@ -29,21 +29,6 @@ get_header();
     <header class="cv-page-header<?php echo $has_thumb ? ' cv-page-header--over-image' : ''; ?>">
         <div class="cv-container">
 
-            <?php /* Breadcrumb ─────────────────────────────────── */ ?>
-            <nav class="cv-breadcrumb" aria-label="<?php esc_attr_e( 'Navegação estrutural', 'corretora-val' ); ?>">
-                <ol class="cv-breadcrumb__list">
-                    <li class="cv-breadcrumb__item">
-                        <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="cv-breadcrumb__link">
-                            <?php esc_html_e( 'Início', 'corretora-val' ); ?>
-                        </a>
-                    </li>
-                    <li class="cv-breadcrumb__sep" aria-hidden="true">›</li>
-                    <li class="cv-breadcrumb__item cv-breadcrumb__item--current" aria-current="page">
-                        <?php the_title(); ?>
-                    </li>
-                </ol>
-            </nav>
-
             <?php /* Título H1 ───────────────────────────────────── */ ?>
             <h1 class="cv-page-header__title cv-h1">
                 <?php the_title(); ?>

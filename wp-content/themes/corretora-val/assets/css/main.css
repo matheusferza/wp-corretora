@@ -960,10 +960,19 @@ h1, h2, h3, h4, .cv-font-serif {
 }
 
 .cv-page-header__title {
-    margin-top: var(--cv-space-4);
+    /* margin-top removido: breadcrumb removido em 2026-08-11;
+       padding-block do .cv-page-header centraliza o H1 diretamente. */
+    margin-top: 0;
 }
 
-/* ── Breadcrumb ────────────────────────────────────────────── */
+/* ── Breadcrumb ─────────────────────────────────────────────────
+   RESERVADO — Não em uso (2026-08-11).
+   Removido de page.php: estrutura de navegação plana não justifica
+   breadcrumb (redundante com .current-menu-item no header).
+   Manter as classes para reativação futura caso o site ganhe
+   hierarquia real de páginas (Blog > Categoria > Post, por ex.).
+   ────────────────────────────────────────────────────────────── */
+/*
 .cv-breadcrumb__list {
     display: flex;
     align-items: center;
@@ -1003,6 +1012,7 @@ h1, h2, h3, h4, .cv-font-serif {
     color: var(--cv-text-primary);
     font-weight: 600;
 }
+*/
 
 /* ── Main / Content area ───────────────────────────────────── */
 .cv-main {
