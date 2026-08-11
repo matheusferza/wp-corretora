@@ -1955,3 +1955,11 @@ av_menu_item_title em inc/helpers.php. Implementação: dois <span> sobrepostos (.
 **Auditoria de Qualidade:**
 - **Zero duplicação**: Contagem estrita de H2 = 1 e H3 = 4 no banco de dados e no HTML renderizado.
 - **Sintaxe Gutenberg 100% Válida**: Blocos sem avisos de invalidação no WP-Admin.
+
+### 2026-08-11 — Regra de Governança DevOps: Remoção e Ignoração da Pasta scratch/ no Git
+
+**Convenção DevOps Definida:**
+- A pasta scratch/ na raiz do projeto é destinada exclusivamente a scripts PHP utilitários pontuais ou de uso único que simulam comandos WP-CLI no ambiente local de desenvolvimento.
+- **Regra:** A pasta scratch/ **nunca deve ser versionada no Git**. Adicionada a regra scratch/ no .gitignore.
+- Todos os arquivos anteriormente versionados em scratch/ foram removidos do índice do Git (git rm --cached).
+- Scripts descartáveis de uso único aplicados no banco foram removidos do disco. Permaneceram apenas utilitários reutilizáveis de diagnóstico local (check_all_pages.php e check_menus.php), que continuam ignorados pelo Git.
