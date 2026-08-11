@@ -1843,3 +1843,15 @@ Ao receber este documento, uma nova IA deve:
 
 
 
+
+### 2026-08-11 — Criação de page.php e Páginas Institucionais
+
+**Causa Raiz Confirmada:** Assim como o bug "Hello World" da home, as 8 páginas institucionais (Quem Somos, Venda, Locação Anual, Temporada, Administração, Histórias, Blog, Contato) não possuíam template específico no tema. O WordPress caía para o fallback index.php (loop de posts), exibindo "Nenhum conteúdo encontrado" no lugar do layout institucional correto.
+
+**Correção Aplicada:**
+1. Criado wp-content/themes/corretora-val/page.php — template padrão para todas as páginas institucionais.
+2. Estrutura do template: get_header() ? Hero com Featured Image (opcional) ? Page Header com H1 e Breadcrumb (Início › [Página]) ? <main> com área de leitura max-width 740px (cv-page-content) suportando 	he_content() / Gutenberg nativamente ? estado vazio marcado como <!-- PENDENTE DE VALIDAÇÃO --> ? get_footer().
+3. Adicionados estilos em main.css (seção "Páginas Institucionais — v1.0.0"): .cv-page-hero, .cv-page-header, .cv-breadcrumb, .cv-page-content com tipografia de leitura confortável, suporte a blocos Gutenberg e responsividade mobile.
+4. Commit: eat: cria page.php institucional com breadcrumb, hero opcional e area de leitura boutique
+
+**Regra de Governança:** Não foi inserido conteúdo institucional no template. As 8 páginas exibem estado vazio <!-- PENDENTE DE VALIDAÇÃO --> até preenchimento via editor WordPress.

@@ -864,3 +864,220 @@ h1, h2, h3, h4, .cv-font-serif {
     font-size: 1.1rem;
 }
 
+/* ================================================================
+   Páginas Institucionais (page.php) — v1.0.0
+   ================================================================ */
+
+/* ── Page Hero (featured image) ───────────────────────────── */
+.cv-page-hero {
+    position: relative;
+    height: clamp(260px, 38vw, 420px);
+    overflow: hidden;
+    margin-top: var(--cv-header-h);
+}
+
+.cv-page-hero__img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    transition: transform var(--cv-transition-slow);
+}
+
+.cv-page-hero__overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to bottom,
+        rgba(53, 16, 79, 0.15) 0%,
+        rgba(53, 16, 79, 0.55) 100%
+    );
+}
+
+/* ── Page Header ───────────────────────────────────────────── */
+.cv-page-header {
+    padding-block: var(--cv-space-16) var(--cv-space-12);
+    margin-top: var(--cv-header-h);
+    background: var(--cv-bg-primary);
+    border-bottom: 1px solid var(--cv-border);
+}
+
+/* Quando há featured image o header fica sem margem extra */
+.cv-page-header--over-image {
+    margin-top: 0;
+    padding-block: var(--cv-space-12) var(--cv-space-10);
+    border-bottom: 1px solid var(--cv-border);
+}
+
+.cv-page-header__title {
+    margin-top: var(--cv-space-4);
+}
+
+/* ── Breadcrumb ────────────────────────────────────────────── */
+.cv-breadcrumb__list {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--cv-space-2);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.cv-breadcrumb__item {
+    font-family: var(--cv-font-sans);
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--cv-text-muted);
+}
+
+.cv-breadcrumb__link {
+    color: var(--cv-gold-main);
+    text-decoration: none;
+    transition: color var(--cv-transition);
+}
+
+.cv-breadcrumb__link:hover {
+    color: var(--cv-purple-main);
+}
+
+.cv-breadcrumb__sep {
+    color: var(--cv-border);
+    font-size: 0.9rem;
+    line-height: 1;
+}
+
+.cv-breadcrumb__item--current {
+    color: var(--cv-text-primary);
+    font-weight: 600;
+}
+
+/* ── Main / Content area ───────────────────────────────────── */
+.cv-main {
+    padding-block: var(--cv-space-16) var(--cv-space-24);
+}
+
+.cv-page-content {
+    max-width: 740px;
+    margin-inline: auto;
+}
+
+/* ── Estilos para conteúdo do editor (the_content()) ───────── */
+.cv-page-content p {
+    margin-bottom: var(--cv-space-6);
+    line-height: 1.75;
+    color: var(--cv-text-primary);
+    font-size: 1.0625rem;
+}
+
+.cv-page-content h2 {
+    font-family: var(--cv-font-serif);
+    font-size: clamp(1.6rem, 3vw, 2.25rem);
+    color: var(--cv-purple-deep);
+    margin-top: var(--cv-space-12);
+    margin-bottom: var(--cv-space-4);
+    line-height: 1.2;
+}
+
+.cv-page-content h3 {
+    font-family: var(--cv-font-serif);
+    font-size: clamp(1.3rem, 2.5vw, 1.75rem);
+    color: var(--cv-purple-main);
+    margin-top: var(--cv-space-10);
+    margin-bottom: var(--cv-space-3);
+    line-height: 1.25;
+}
+
+.cv-page-content h4 {
+    font-family: var(--cv-font-sans);
+    font-size: 1.0625rem;
+    font-weight: 700;
+    color: var(--cv-text-primary);
+    margin-top: var(--cv-space-8);
+    margin-bottom: var(--cv-space-2);
+}
+
+.cv-page-content ul,
+.cv-page-content ol {
+    list-style: revert;
+    padding-left: var(--cv-space-6);
+    margin-bottom: var(--cv-space-6);
+}
+
+.cv-page-content li {
+    margin-bottom: var(--cv-space-2);
+    line-height: 1.7;
+}
+
+.cv-page-content strong { font-weight: 700; }
+.cv-page-content em     { font-style: italic; }
+
+.cv-page-content a {
+    color: var(--cv-gold-main);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.cv-page-content a:hover { color: var(--cv-purple-main); }
+
+.cv-page-content blockquote {
+    border-left: 3px solid var(--cv-gold-main);
+    padding-left: var(--cv-space-6);
+    margin-block: var(--cv-space-8);
+    font-family: var(--cv-font-serif);
+    font-size: 1.2rem;
+    font-style: italic;
+    color: var(--cv-purple-deep);
+    line-height: 1.5;
+}
+
+/* imagens full width sem quebrar o max-width da área de leitura */
+.cv-page-content .wp-block-image,
+.cv-page-content figure {
+    margin-block: var(--cv-space-10);
+    max-width: none;
+    margin-inline: calc(-1 * ((100vw - 740px) / 2));
+}
+
+@media (max-width: 860px) {
+    .cv-page-content .wp-block-image,
+    .cv-page-content figure {
+        margin-inline: 0;
+    }
+}
+
+.cv-page-content figure img {
+    border-radius: var(--cv-radius);
+}
+
+.cv-page-content figcaption {
+    text-align: center;
+    font-size: 0.8125rem;
+    color: var(--cv-text-muted);
+    margin-top: var(--cv-space-2);
+    font-style: italic;
+}
+
+.cv-page-content hr {
+    border: none;
+    height: 1px;
+    background: linear-gradient(to right, transparent, var(--cv-gold-light), transparent);
+    margin-block: var(--cv-space-10);
+}
+
+/* ── Mobile ────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+    .cv-page-header {
+        padding-block: var(--cv-space-10) var(--cv-space-8);
+    }
+
+    .cv-main {
+        padding-block: var(--cv-space-10) var(--cv-space-16);
+    }
+
+    .cv-page-content {
+        max-width: 100%;
+    }
+}
