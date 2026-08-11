@@ -1918,3 +1918,13 @@ av_menu_item_title em inc/helpers.php. Implementação: dois <span> sobrepostos (.
 - **H3**: "Quer saber mais?" + CTAs "Falar no WhatsApp" (cv-btn cv-btn--gold) e "Enviar mensagem" (cv-btn cv-btn--ghost).
 
 **Governança:** A página está com a estrutura institucional completa no ar, sem conteúdos inventados ou placeholders visíveis, aguardando definições operacionais da Sra. Valdete.
+
+### 2026-08-11 — Correção de Defeitos e Padronização Gutenberg da Página "Administração" (ID 13)
+
+**Diagnóstico e Solução de Problemas:**
+1. **Duplicação de Conteúdo:** Resolvida. A duplicação ocorreu durante a execução da atualização anterior onde o conteúdo foi concatenado. O post_content foi resetado e substituído por uma única ocorrência de cada bloco.
+2. **Link de WhatsApp:** Padronizado para https://wa.me/554733000000, 100% idêntico ao CTA do header (parts/header.php) e footer (parts/footer.php).
+3. **URL Relativa:** Substituída a URL absoluta hardcoded pelo caminho relativo /contato/ no botão "Enviar mensagem".
+4. **Sintaxe Gutenberg dos Comentários Pendentes:** Os comentários HTML foram encapsulados no wrapper correto (<!-- wp:paragraph --><p><!-- PENDENTE DE VALIDAÇÃO: ... --></p><!-- /wp:paragraph -->), eliminando qualquer risco de erro de bloco inválido no WP-Admin.
+5. **Estilo dos Botões (Opção A Aplicada):** Aplicada a Opção A adicionando className: "cv-btn cv-btn--gold" e cv-btn cv-btn--ghost aos blocos nativos wp:button. Adicionado suporte explícito no ssets/css/main.css garantindo que os botões Gutenberg herdem a identidade visual Boutique (Ouro e Roxo Ghost) com hover e tipografia idênticos ao Hero do site.
+6. **Espaçamento de Seções Pendentes:** Adicionadas regras de respiro em main.css (.cv-page-content p:empty e .cv-page-content h3 + h3), garantindo distância vertical harmoniosa de ~76px entre os headings H3 consecutivos mesmo sem conteúdo visível.
