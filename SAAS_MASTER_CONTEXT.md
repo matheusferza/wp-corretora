@@ -1805,7 +1805,8 @@ Ao receber este documento, uma nova IA deve:
 - `parts/header.php`: Navigation bar semântica com logo, menu principal, botões CTA e mobile burger menu acessível.
 - `parts/footer.php`: Rodapé institucional com 4 colunas (marca+social, imóveis, empresa, contato) e copyright.
 - `templates/home.php`: Template customizado da Página Inicial com Hero Section, CTAs e Grid de Imóveis em Destaque.
-- `assets/css/main.css`: Design System Vanilla CSS com reset, suporte a `prefers-reduced-motion`, `focus-visible`, micro-interações, cards e componentes visuais.
+- `front-page.php`: Página Inicial oficial que substitui o fallback do WordPress com Hero (badge desde 1990), Seção de Serviços (Venda, Locação Anual, Temporada, Administração), Seleção de Imóveis em Destaque, Institucional Valdete, Manifesto com CRECI/SC 56372-F e CTA Final.
+- `assets/css/main.css`: Design System Vanilla CSS estendido para dar suporte total à `front-page.php` (cards de serviços, manifesto, badges de tradição e responsividade).
 - `assets/js/main.js`: Lógica do header responsivo com scroll, burger menu acessível (`aria-expanded` + tecla Escape), smooth scroll e Intersection Observer.
 
 #### 2. Estrutura do Plugin Core (`wp-content/plugins/corretora-val-core/`)
@@ -1826,5 +1827,8 @@ Ao receber este documento, uma nova IA deve:
   - `feat: estrutura base do tema corretora-val e plugin corretora-val-core`
   - `feat: adiciona template home.php com hero e destaques`
   - `docs: atualiza SAAS_MASTER_CONTEXT.md com histórico de implementação das Fases 1 e 2`
+  - `feat: implementa a nova identidade Boutique (Roxo/Ameixa, Dourado, Off-white, Cormorant Garamond) no Tema Corretora Val`
+  - `feat: adiciona front-page.php oficial e adiciona os estilos correspondentes no main.css`
+
 
 
