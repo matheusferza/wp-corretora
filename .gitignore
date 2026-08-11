@@ -1,0 +1,42 @@
+# WordPress core
+/wp-admin/
+/wp-includes/
+/index.php
+/wp-*.php
+/xmlrpc.php
+/license.txt
+/readme.html
+
+# WordPress generated/uploaded files
+/wp-content/uploads/
+/wp-content/cache/
+/wp-content/upgrade/
+/wp-content/backup*/
+/wp-content/ai1wm-backups/
+
+# Local environment
+/local/
+/.local/
+/.env
+.env.*
+
+# Logs
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+
+# Node
+node_modules/
+/npm-debug.log*
+/yarn-debug.log*
+
+# Temporary
+*.tmp
+*.temp
