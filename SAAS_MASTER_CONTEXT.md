@@ -1855,3 +1855,20 @@ Ao receber este documento, uma nova IA deve:
 4. Commit: eat: cria page.php institucional com breadcrumb, hero opcional e area de leitura boutique
 
 **Regra de Governança:** Não foi inserido conteúdo institucional no template. As 8 páginas exibem estado vazio <!-- PENDENTE DE VALIDAÇÃO --> até preenchimento via editor WordPress.
+
+### 2026-08-11 — Correção de Duplicação no Header e Responsividade em Telas Intermediárias
+
+**Problema 1 — Duplicação de "Administração"**
+- Causa raiz confirmada: o item "Administração" existia simultaneamente no wp_nav_menu() (location 'primary') E como botão CTA hardcoded em .cv-header__actions (linha 43 de parts/header.php).
+- **Decisão UX (definitiva):** "Administração" é um CTA de negócio para captação de proprietários, funcionalmente diferente de um item de navegação comum. Mantido como botão pill/ghost em .cv-header__actions. Removido do Menu Principal via scratch/remove_admin_menu_item.php (deletou o nav_menu_item ID: 22).
+- O menu principal exibe agora 7 itens: INÍCIO, QUEM SOMOS, VENDA, LOCAÇÃO ANUAL, TEMPORADA, HISTÓRIAS, BLOG, CONTATO.
+
+**Problema 2 — Wrap em telas intermediárias (1025px–1280px)**
+- Causa raiz: com 7 itens de menu + logo + 2 botões CTA, o header não cabia em uma linha com gap: 2rem nos itens antes do colapso em 1024px.
+- Correções aplicadas em main.css:
+  - white-space: nowrap em .cv-nav__list li a (elimina quebra de texto em cada link).
+  - lex-shrink: 0 em cada li do menu (itens não comprimem — vão para burger antes disso).
+  - lex-shrink: 0 em .cv-header__actions (bloco CTA sempre visível quando não colapsa).
+  - Media query intermediária (min-width: 1025px) and (max-width: 1280px): reduz gap para --cv-space-3, font-size dos links para  .6875rem (11px), compacta botões CTA.
+  - Burger menu antecipado de 1024px para 1280px — elimina o estado quebrado intermediário.
+  - Nota: o breakpoint 1024px do footer grid permanece inalterado (é independente do header).
