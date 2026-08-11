@@ -1829,6 +1829,17 @@ Ao receber este documento, uma nova IA deve:
   - `docs: atualiza SAAS_MASTER_CONTEXT.md com histórico de implementação das Fases 1 e 2`
   - `feat: implementa a nova identidade Boutique (Roxo/Ameixa, Dourado, Off-white, Cormorant Garamond) no Tema Corretora Val`
   - `feat: adiciona front-page.php oficial e adiciona os estilos correspondentes no main.css`
+  - `fix: corrige estruturação nativa do WordPress (header.php/footer.php) e adiciona suporte min-height 100dvh na Hero`
+
+### 2026-08-11 — Correção do Carregamento da Home (`front-page.php`) & Auditoria Visual
+
+**Causa Raiz do "Hello World":** O tema utilizava `cv_get_part( 'header' )` sem possuir os arquivos nativos `header.php` e `footer.php` na raiz da pasta do tema. Quando a função nativa `get_header()` do WordPress era executada pelo `front-page.php`, o WordPress não encontrava `header.php` no tema ativo e fallbacks de chamadas internas acionavam mecanismos que resultavam no render do template padrão de posts (`index.php`).
+
+**Correção Aplicada:**
+1. Criados os arquivos nativos `header.php` e `footer.php` na raiz do tema `wp-content/themes/corretora-val/`, que invocam `cv_get_part('header')` e `cv_get_part('footer')`.
+2. Removidas as chamadas duplicadas diretas `cv_get_part()` de `front-page.php`, `index.php` e `templates/home.php`, delegando exclusivamente às funções padronizadas `get_header()` e `get_footer()`.
+3. Ajustado o estilo da seção `.cv-hero` em `main.css` para utilizar `min-height: 100dvh` (em conformidade com a regra de viewport mobile do Master Context).
+
 
 
 
