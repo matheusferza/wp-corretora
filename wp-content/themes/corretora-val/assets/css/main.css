@@ -464,12 +464,16 @@ h1, h2, h3, h4, .cv-font-serif {
 }
 
 .cv-nav__list li a:hover,
-.cv-nav__list li.current-menu-item a {
+.cv-nav__list li.current-menu-item > a,
+.cv-nav__list li.current_page_item > a,
+.cv-nav__list li.current-menu-ancestor > a {
     color: var(--cv-purple-main);
 }
 
 .cv-nav__list li a:hover::after,
-.cv-nav__list li.current-menu-item a::after {
+.cv-nav__list li.current-menu-item > a::after,
+.cv-nav__list li.current_page_item > a::after,
+.cv-nav__list li.current-menu-ancestor > a::after {
     width: 100%;
 }
 
