@@ -1082,6 +1082,20 @@ h1, h2, h3, h4, .cv-font-serif {
 
 .cv-page-content a:hover { color: var(--cv-purple-main); }
 
+.cv-page-content a.cv-btn,
+.cv-page-content .cv-btn {
+    text-decoration: none;
+}
+
+.cv-page-content .wp-block-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--cv-space-4);
+    margin-top: var(--cv-space-6);
+    margin-bottom: var(--cv-space-8);
+}
+
 .cv-page-content blockquote {
     border-left: 3px solid var(--cv-gold-main);
     padding-left: var(--cv-space-6);

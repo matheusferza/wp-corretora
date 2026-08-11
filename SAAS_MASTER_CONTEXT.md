@@ -1904,3 +1904,17 @@ av_menu_item_title em inc/helpers.php. Implementação: dois <span> sobrepostos (.
 1. **page.php**: Removido o bloco <nav class="cv-breadcrumb">. O H1 renderiza limpo dentro do cv-page-header.
 2. **ssets/css/main.css**: Zerado margin-top do .cv-page-header__title para eliminar o vão que existia abaixo do breadcrumb.
 3. **Decisão de CSS**: As regras .cv-breadcrumb foram mantidas no CSS porém **comentadas**, reservando o componente para reativação futura no caso de inclusão de páginas hierárquicas (ex: Blog > Categoria > Post).
+
+### 2026-08-11 — Conteúdo Institucional da Página "Administração" (ID 13, /administracao)
+
+**Status:** Publicada com Conteúdo Institucional Base (Aguardando detalhamento operacional da cliente).
+
+**Conteúdo Inserido (Blocos Gutenberg Nativos):**
+- **Heading H2**: "Administração de Imóveis com quem entende de patrimônio" + Subheadline "Segurança para proprietários, tranquilidade para inquilinos."
+- **Introdução**: Parágrafo sobre gestão responsável, transparente e humana de patrimônio.
+- **H3**: "Por que administrar seu imóvel com a Corretora Val" + Lista com 4 marcadores (Transparência, Organização, Atendimento humano, Experiência de mercado desde 1990).
+- **H3**: "O que a administração inclui" — Seção mantida vazia com comentário HTML <!-- PENDENTE DE VALIDAÇÃO: ... --> no código-fonte para detalhamento de serviços, taxas e prazos.
+- **H3**: "Como funciona" — Seção mantida vazia com comentário HTML <!-- PENDENTE DE VALIDAÇÃO: ... --> no código-fonte para detalhamento do fluxo operacional.
+- **H3**: "Quer saber mais?" + CTAs "Falar no WhatsApp" (cv-btn cv-btn--gold) e "Enviar mensagem" (cv-btn cv-btn--ghost).
+
+**Governança:** A página está com a estrutura institucional completa no ar, sem conteúdos inventados ou placeholders visíveis, aguardando definições operacionais da Sra. Valdete.
