@@ -39,54 +39,50 @@ O projeto deve evoluir de um **protótipo visual / MVP demonstrável** para uma 
 
 ---
 
-# 2. DIREÇÃO VISUAL
+# 2. DIREÇÃO VISUAL E IDENTIDADE DE MARCA
 
-## 2.1 Identidade
+## 2.1 Posicionamento da Corretora Val
+
+> **“Imobiliária boutique de alto padrão, com alma familiar e forte autoridade em patrimônio.”**
+
+O site da Corretora Val **não deve parecer uma landing page de SaaS imobiliário genérico**. O SaaS/NestJS/Next.js representa a arquitetura e base tecnológica para o futuro produto multi-tenant, mas a interface pública da Corretora Val deve expressar uma identidade **imobiliária premium, editorial, patrimonial, humana e regional**, utilizando a trajetória da fundadora Valdete como autoridade e ativo de marca.
 
 A interface deve transmitir:
 
-- Tecnologia
-- Confiança
-- Velocidade
-- Organização
-- Exclusividade
-- Profissionalismo
-- Conversão
+- Sofisticação e Elegância
+- Confiança e Transparência
+- Tradição e Autoridade (Desde 1990)
+- Atendimento Humano e Familiar
+- Gestão Patrimonial de Excelência
+- Especialização em Balneário Camboriú e Camboriú
 
-### Direção estética
+---
 
-- Fundo predominantemente preto / quase preto.
-- Variações de preto, grafite e cinza muito escuro.
-- Vermelho como cor de destaque e CTA.
-- Tipografia sans-serif moderna.
-- Bordas discretas.
-- Cards com profundidade.
-- Glassmorphism moderado, sem exagero.
-- Gradientes escuros e vermelhos.
-- Microinterações.
-- Animações suaves.
-- Mockups do produto.
-- Visual semelhante a SaaS premium moderno.
+## 2.2 Paleta de Cores Oficial
 
-### Paleta inicial sugerida
+A marca adota tons nobres inspirados no roxo/ameixa institucional com toques de dourado e um fundo quente/editorial (off-white):
 
-```text
-Background principal: #050505
-Background secundário: #0B0B0B
-Surface: #111111
-Surface elevada: #171717
-Border: #262626
-Texto principal: #F5F5F5
-Texto secundário: #A3A3A3
-Vermelho principal: #E50914
-Vermelho hover: #FF1F2D
-Vermelho escuro: #8F0710
-Sucesso: #22C55E
-Aviso: #F59E0B
-Erro: #EF4444
-```
+| Uso | Nome | Hexadecimal |
+| :--- | :--- | :--- |
+| **Roxo institucional** | Roxo profundo | `#35104F` |
+| **Roxo principal** | Ameixa | `#4A1768` |
+| **Roxo suave** | Lavanda / Ameixa clara | `#765184` |
+| **Dourado principal** | Gold | `#B58A3A` |
+| **Dourado claro** | Champagne | `#D8BD82` |
+| **Fundo principal** | Off-white | `#F8F5EF` |
+| **Fundo secundário** | Creme | `#F1EBE1` |
+| **Branco** | Branco | `#FFFFFF` |
+| **Texto principal** | Grafite | `#242126` |
+| **Texto secundário** | Cinza quente | `#6F6870` |
 
-> A paleta é uma proposta inicial. Antes da implementação definitiva, validar contraste, acessibilidade e coerência de marca.
+> **Regra de Aplicação do Dourado:** O dourado não deve ser usado em grandes blocos ou fundos. Funciona exclusivamente como detalhe, linha ornamental, ícone, borda fina, número de destaque ou estado de hover, garantindo elegância atemporal sem excessos.
+
+---
+
+## 2.3 Tipografia Oficial
+
+- **Títulos e Headings:** `Cormorant Garamond` (ou `Playfair Display` / `DM Serif Display`) — transmite patrimônio, tradição imobiliária e elegância editorial.
+- **Textos, Interface e Dados:** `Montserrat` (ou `Manrope` / `Inter`) — garante legibilidade limpa em cards, filtros, navegação e informações técnicas.
 
 ---
 
@@ -1750,7 +1746,7 @@ Quando uma informação não estiver definida, marcar como **PENDENTE DE VALIDA�
 
 ### 2026-08-11 — Correção histórica
 
-**Decisão:** corrigir o início da trajetória imobiliária da Valdete Gonçalves de Melo de **1990 para 1990**.
+**Decisão:** corrigir o início da trajetória imobiliária da Valdete Gonçalves de Melo de **1989 para 1990**.
 
 **Impacto:**
 
@@ -1763,7 +1759,16 @@ Quando uma informação não estiver definida, marcar como **PENDENTE DE VALIDA�
 - Documentação do projeto.
 - Qualquer futura apresentação ou material institucional.
 
-**Status:** Confirmado.
+### 2026-08-11 — Pivot da Direção Visual & Identidade de Marca
+
+**Decisão:** O site público da Corretora Val **não deve parecer um SaaS imobiliário genérico**. O SaaS representa a arquitetura e infraestrutura back-end do produto, enquanto a interface pública adota uma identidade de **Imobiliária Boutique de Alto Padrão**, patrimonial, humana e editorial.
+
+**Detalhamento:**
+- **Paleta:** Roxo Profundo (`#35104F`), Ameixa (`#4A1768`), Lavanda (`#765184`), Dourado (`#B58A3A`), Champagne (`#D8BD82`), Off-white (`#F8F5EF`), Creme (`#F1EBE1`) e Grafite (`#242126`).
+- **Tipografia:** `Cormorant Garamond` (Headings/Títulos) + `Montserrat` (Textos/Interface).
+- **Narrativa:** Foco em gestão patrimonial, administração de imóveis, autoridade da fundadora Valdete (desde 1990), legado familiar e Balneário Camboriú.
+
+**Status:** Aprovado e alinhado ao Master Context.
 
 ---
 
@@ -1772,10 +1777,10 @@ Quando uma informação não estiver definida, marcar como **PENDENTE DE VALIDA�
 Ao receber este documento, uma nova IA deve:
 
 1. Ler o documento inteiro antes de propor alterações estruturais.
-2. Diferenciar o **produto SaaS genérico** do **site real da Corretora Val**.
+2. Diferenciar a **arquitetura SaaS genérica** do **site público da Corretora Val** (que é uma Imobiliária Boutique).
 3. Não substituir decisões já aprovadas sem justificar a mudança.
 4. Considerar `1990` como o ano oficial da trajetória imobiliária da Valdete.
-5. Preservar a identidade e o posicionamento da Corretora Val.
+5. Preservar a identidade e o posicionamento boutique da Corretora Val.
 6. Registrar novas decisões neste documento.
 7. Marcar informações desconhecidas como **PENDENTE DE VALIDAÇÃO**.
 8. Não inventar conteúdo institucional.
@@ -1792,15 +1797,15 @@ Ao receber este documento, uma nova IA deve:
 
 #### 1. Estrutura do Tema (`wp-content/themes/corretora-val/`)
 - `style.css`: Cabeçalho oficial do tema.
-- `theme.json`: Design tokens completos alinhados à direção visual (#050505 bg, #E50914 vermelho destaque, tipografia Inter, espaçamentos e escalas).
+- `theme.json`: Design tokens (preparado para atualização dos tokens Roxo/Dourado/Off-white e fontes Cormorant Garamond + Montserrat).
 - `functions.php`: Modularizado, importando `inc/setup.php`, `inc/enqueue.php` e `inc/helpers.php`.
 - `inc/setup.php`: Suporte a HTML5, thumbnails, title-tag, custom logo, editor styles e menus de navegação (`primary`, `footer`, `mobile`).
-- `inc/enqueue.php`: Enqueue de Google Fonts (Inter), `main.css`, `main.js` (com `wp_localize_script`) e remoção de emojis nativos para performance.
+- `inc/enqueue.php`: Enqueue de Google Fonts (`Cormorant Garamond` + `Montserrat`), `main.css`, `main.js` (com `wp_localize_script`) e remoção de emojis nativos para performance.
 - `inc/helpers.php`: Helpers de carregamento de partials (`cv_get_part`), formatação de preço (`cv_format_price`), renderização de logo e classes CSS.
 - `parts/header.php`: Navigation bar semântica com logo, menu principal, botões CTA e mobile burger menu acessível.
 - `parts/footer.php`: Rodapé institucional com 4 colunas (marca+social, imóveis, empresa, contato) e copyright.
 - `templates/home.php`: Template customizado da Página Inicial com Hero Section, CTAs e Grid de Imóveis em Destaque.
-- `assets/css/main.css`: Design System Vanilla CSS com reset, suporte a `prefers-reduced-motion`, `focus-visible`, micro-interações, cards e componentes visuais dark mode.
+- `assets/css/main.css`: Design System Vanilla CSS com reset, suporte a `prefers-reduced-motion`, `focus-visible`, micro-interações, cards e componentes visuais.
 - `assets/js/main.js`: Lógica do header responsivo com scroll, burger menu acessível (`aria-expanded` + tecla Escape), smooth scroll e Intersection Observer.
 
 #### 2. Estrutura do Plugin Core (`wp-content/plugins/corretora-val-core/`)
@@ -1820,4 +1825,6 @@ Ao receber este documento, uma nova IA deve:
 - Commits realizados:
   - `feat: estrutura base do tema corretora-val e plugin corretora-val-core`
   - `feat: adiciona template home.php com hero e destaques`
+  - `docs: atualiza SAAS_MASTER_CONTEXT.md com histórico de implementação das Fases 1 e 2`
+
 
