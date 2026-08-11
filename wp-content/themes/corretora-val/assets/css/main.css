@@ -509,6 +509,9 @@ h1, h2, h3, h4, .cv-font-serif {
     position: relative;
     padding-top: calc(var(--cv-header-h) + var(--cv-space-16));
     padding-bottom: var(--cv-space-24);
+    min-height: 100dvh;
+    display: flex;
+    align-items: center;
     background: linear-gradient(180deg, #F8F5EF 0%, #F1EBE1 100%);
     border-bottom: 1px solid var(--cv-border);
 }

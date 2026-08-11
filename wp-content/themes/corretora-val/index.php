@@ -5,7 +5,6 @@
  */
 
 get_header();
-cv_get_part( 'header' );
 ?>
 
 <main id="cv-main" class="cv-main" role="main">
@@ -53,5 +52,4 @@ cv_get_part( 'header' );
 </main>
 
 <?php
-cv_get_part( 'footer' );
-wp_footer();
+get_footer();
