@@ -412,7 +412,6 @@ h1, h2, h3, h4, .cv-font-serif {
     justify-content: space-between;
     gap: var(--cv-space-6);
     height: 100%;
-    overflow: hidden; /* previne overflow horizontal */
 }
 
 .cv-logo {
@@ -511,34 +510,49 @@ h1, h2, h3, h4, .cv-font-serif {
     transition: all var(--cv-transition);
 }
 
-/* Telas intermediárias (1025–1280px): compacta o menu antes do colapso */
-@media (min-width: 1025px) and (max-width: 1280px) {
+/* ── Abreviação de labels do menu (nav_menu_item_title filter) ─── */
+/* Default (desktop amplo ≥1366px): exibe label completo */
+.cv-nav__list .cv-nav__label-full  { display: inline; }
+.cv-nav__list .cv-nav__label-short { display: none; }
+
+/* Mobile drawer: sempre exibe label completo independente da largura */
+.cv-nav-mobile__list .cv-nav__label-full  { display: inline !important; }
+.cv-nav-mobile__list .cv-nav__label-short { display: none !important; }
+
+/* Telas intermediárias (1121–1365px):
+   - font mantida em 13px (0.8125rem) — WCAG mínimo respeitado;
+   - gap comprimido para 12px;
+   - "Locação Anual" → "Locação" via swap de span (economiza ~32px).
+   Cálculo: Logo(140) + gaps(32) + Nav(497px) + Actions(272) = ~941px
+   — cabe confortavelmente a partir de 1121px (disponível: 1073px). */
+@media (min-width: 1121px) and (max-width: 1365px) {
     .cv-header__inner {
         gap: var(--cv-space-4);
     }
 
     .cv-nav__list {
-        gap: var(--cv-space-3);
-    }
-
-    .cv-nav__list li a {
-        font-size: 0.6875rem; /* 11px — legível mas compacto */
-        letter-spacing: 0.04em;
+        gap: var(--cv-space-3); /* 12px — ainda respirável */
     }
 
     .cv-logo__text {
-        font-size: 1.35rem;
+        font-size: 1.4rem;
     }
 
-    /* botões CTA menores */
+    /* Troca span: oculta label longo, exibe label curto */
+    .cv-nav__list .cv-nav__label-full  { display: none; }
+    .cv-nav__list .cv-nav__label-short { display: inline; }
+
+    /* Botões CTA ligeiramente mais compactos, mas ainda acima de 11px */
     .cv-header__actions .cv-btn--sm {
-        padding: 6px 10px;
-        font-size: 0.6875rem;
+        padding: 6px 12px;
+        font-size: 0.75rem; /* 12px */
     }
 }
 
-/* Colapso para burger a partir de 1280px (antecipado para evitar wrap) */
-@media (max-width: 1280px) {
+/* Colapso para burger a partir de 1120px.
+   Racional: abaixo de 1120px o menu de 8 itens + CTAs não cabe
+   em linha sem comprimir abaixo do mínimo WCAG. */
+@media (max-width: 1120px) {
     .cv-header__nav     { display: none; }
     .cv-header__actions { display: none; }
     .cv-header__burger  { display: flex; }

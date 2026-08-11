@@ -1872,3 +1872,26 @@ Ao receber este documento, uma nova IA deve:
   - Media query intermediária (min-width: 1025px) and (max-width: 1280px): reduz gap para --cv-space-3, font-size dos links para  .6875rem (11px), compacta botões CTA.
   - Burger menu antecipado de 1024px para 1280px — elimina o estado quebrado intermediário.
   - Nota: o breakpoint 1024px do footer grid permanece inalterado (é independente do header).
+
+### 2026-08-11 — Revisão do Breakpoint do Header e Acessibilidade de Fonte
+
+**Revisão solicitada:** O font-size de 11px (0.6875rem) aplicado na faixa intermediária estava abaixo do mínimo recomendado por WCAG (12px) e boas práticas de navegação.
+
+**Análise de espaço (cálculo real por largura):**
+| Largura | Disponível | Menu 8 itens @13px + gap 12px | Logo | Actions | Total | Margem |
+|---|---|---|---|---|---|---|
+| 1024px | 976px | 540px (LOCAÇÃO ANUAL) | 140px | 272px | ~968px | 8px (apertado) |
+| 1121px | 1073px | 497px (LOCAÇÃO abreviado) | 140px | 272px | ~941px | 132px ? |
+| 1366px | 1318px | 540px (LOCAÇÃO ANUAL completo) | 140px | 272px | ~968px | 350px ? |
+
+**Decisões aplicadas:**
+1. **Font-size mantido em 13px (0.8125rem) em todas as telas** — sem redução abaixo de 12px. WCAG respeitado.
+2. **Abreviação "Locação Anual" ? "Locação" no range 1121–1365px** via filtro 
+av_menu_item_title em inc/helpers.php. Implementação: dois <span> sobrepostos (.cv-nav__label-full / .cv-nav__label-short); o span curto tem ria-hidden="true" para não duplicar leitura de tela. Mobile drawer sempre exibe o texto completo (!important no CSS).
+3. **Burger breakpoint: 1120px** (era 1280px — desnecessariamente alto). Justificativa: abaixo de 1121px o menu de 8 itens não cabe sem comprimir fonte abaixo do mínimo WCAG, mesmo com gap mínimo.
+4. **Overflow:hidden removido** do .cv-header__inner (poderia cortar shadow/dropdown).
+5. Botões CTA no range 1121–1365px: padding reduzido, mas font-size mínimo de 12px (0.75rem).
+
+**Arquivos alterados:**
+- inc/helpers.php — filtro cv_nav_abbreviate_item_title adicionado.
+- ssets/css/main.css — breakpoints reestruturados; spans de abreviação controlados por CSS.
