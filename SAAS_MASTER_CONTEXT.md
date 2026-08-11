@@ -1939,3 +1939,19 @@ av_menu_item_title em inc/helpers.php. Implementação: dois <span> sobrepostos (.
 **2. Governança do Número de WhatsApp:**
 - Atualizado o registro no SAAS_MASTER_CONTEXT.md (Seção 31 - Decisões Pendentes e Changelog) explicitando que 554733000000 é um **placeholder temporário não validado** e não o número oficial.
 - Marcado como item de Alta Prioridade para substituição global assim que a cliente fornecer o número real.
+
+### 2026-08-11 — Conteúdo Institucional da Página "Temporada" (ID 12, /temporada)
+
+**Status:** Publicada com Conteúdo Institucional Base (Aguardando detalhamento operacional de processo, valores e condições da cliente).
+
+**Conteúdo Inserido (Blocos Gutenberg Nativos):**
+- **Heading H2**: "Temporada com organização, experiência e rentabilidade" + Subheadline "Seu imóvel bem cuidado, e seus hóspedes bem recebidos."
+- **Introdução**: Parágrafo institucional sobre organização, agilidade e cuidado nos detalhes da operação de temporada.
+- **H3**: "Por que locar por temporada com a Corretora Val" + Lista de 5 marcadores (Foco em rentabilidade, Experiência para o hóspede, Organização, Atendimento humano, Experiência de mercado desde 1990).
+- **H3**: "Como funciona a temporada com a Corretora Val" — Mantida com o wrapper de parágrafo válido e o comentário HTML <!-- PENDENTE DE VALIDAÇÃO: ... --> no código-fonte.
+- **H3**: "Valores e condições" — Mantida com o wrapper de parágrafo válido e o comentário HTML <!-- PENDENTE DE VALIDAÇÃO: ... --> no código-fonte.
+- **H3**: "Quer saber mais?" + CTAs "Falar no WhatsApp" (cv-btn cv-btn--gold) e "Enviar mensagem" (cv-btn cv-btn--ghost com link relativo /contato/).
+
+**Auditoria de Qualidade:**
+- **Zero duplicação**: Contagem estrita de H2 = 1 e H3 = 4 no banco de dados e no HTML renderizado.
+- **Sintaxe Gutenberg 100% Válida**: Blocos sem avisos de invalidação no WP-Admin.
