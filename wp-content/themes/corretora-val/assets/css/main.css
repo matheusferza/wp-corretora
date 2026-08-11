@@ -652,3 +652,208 @@ h1, h2, h3, h4, .cv-font-serif {
         transition-duration: 0.01ms !important;
     }
 }
+
+/* ============================================================
+   Corretora Val — Adições para front-page.php
+   ============================================================ */
+
+/* ── Hero: badge de tradição + coluna de mídia ───────────── */
+.cv-hero__content { max-width: 620px; }
+
+.cv-badge-tradition {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--cv-space-2);
+    font-family: var(--cv-font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--cv-purple-main);
+    background: var(--cv-surface-white);
+    border: 1px solid var(--cv-gold-light);
+    padding: var(--cv-space-2) var(--cv-space-4);
+    border-radius: 999px;
+    margin-bottom: var(--cv-space-6);
+}
+
+.cv-hero__media-frame {
+    position: relative;
+    aspect-ratio: 4/5;
+    border-radius: var(--cv-radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--cv-gold-light);
+    box-shadow: var(--cv-shadow-lg);
+    background: var(--cv-bg-secondary);
+}
+
+.cv-hero__media-placeholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--cv-purple-soft) 0%, var(--cv-purple-deep) 100%);
+}
+
+@media (max-width: 992px) {
+    .cv-hero__media { display: none; }
+}
+
+/* ── Section header (label + título centralizados) ───────── */
+.cv-section-header {
+    text-align: center;
+    max-width: 640px;
+    margin-inline: auto;
+    margin-bottom: var(--cv-space-12);
+}
+
+.cv-section-header .cv-section-label {
+    justify-content: center;
+}
+
+.cv-section-header .cv-section-label::before {
+    display: none;
+}
+
+/* ── Serviços ─────────────────────────────────────────────── */
+.cv-services-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--cv-space-6);
+}
+
+@media (max-width: 992px) {
+    .cv-services-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 560px) {
+    .cv-services-grid { grid-template-columns: 1fr; }
+}
+
+.cv-service-card {
+    display: block;
+    background: var(--cv-surface-white);
+    border: 1px solid var(--cv-border);
+    border-radius: var(--cv-radius-md);
+    padding: var(--cv-space-8) var(--cv-space-6);
+    transition: transform var(--cv-transition), box-shadow var(--cv-transition), border-color var(--cv-transition);
+}
+
+.cv-service-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--cv-shadow);
+    border-color: var(--cv-gold-light);
+}
+
+.cv-service-card__title {
+    color: var(--cv-purple-deep);
+    margin-bottom: var(--cv-space-3);
+}
+
+.cv-service-card__text {
+    font-size: 0.9rem;
+    color: var(--cv-text-muted);
+    margin-bottom: var(--cv-space-4);
+}
+
+.cv-service-card__arrow {
+    display: inline-block;
+    color: var(--cv-gold-main);
+    font-weight: 700;
+    transition: transform var(--cv-transition);
+}
+
+.cv-service-card:hover .cv-service-card__arrow {
+    transform: translateX(4px);
+}
+
+/* ── Institucional (Quem Somos) ──────────────────────────── */
+.cv-institutional {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: var(--cv-space-12);
+    align-items: center;
+}
+
+@media (max-width: 900px) {
+    .cv-institutional { grid-template-columns: 1fr; }
+}
+
+.cv-institutional__frame {
+    aspect-ratio: 4/5;
+    border-radius: var(--cv-radius-lg);
+    background: linear-gradient(135deg, var(--cv-bg-secondary) 0%, var(--cv-gold-light) 140%);
+    border: 1px solid var(--cv-gold-light);
+}
+
+.cv-institutional__lead {
+    font-family: var(--cv-font-serif);
+    font-size: 1.35rem;
+    font-style: italic;
+    color: var(--cv-purple-main);
+    margin-block: var(--cv-space-4);
+}
+
+.cv-institutional__content p.cv-text-muted {
+    margin-bottom: var(--cv-space-6);
+}
+
+/* ── Manifesto ────────────────────────────────────────────── */
+.cv-manifesto__inner {
+    text-align: center;
+    max-width: 760px;
+}
+
+.cv-section-label--light {
+    color: var(--cv-gold-light);
+    justify-content: center;
+}
+
+.cv-section-label--light::before {
+    background: var(--cv-gold-light);
+}
+
+.cv-manifesto__text {
+    font-family: var(--cv-font-serif);
+    font-size: clamp(1.5rem, 3vw, 2.1rem);
+    line-height: 1.4;
+    color: #FFFFFF;
+    margin-block: var(--cv-space-6);
+}
+
+.cv-manifesto__signature {
+    font-family: var(--cv-font-sans);
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--cv-gold-light);
+    font-weight: 700;
+}
+
+.cv-manifesto__creci {
+    display: block;
+    margin-top: var(--cv-space-2);
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    color: rgba(255,255,255,0.6);
+    font-weight: 500;
+}
+
+/* ── CTA final ────────────────────────────────────────────── */
+.cv-cta-final {
+    text-align: center;
+}
+
+.cv-cta-final .cv-hero__actions {
+    justify-content: center;
+    margin-top: var(--cv-space-6);
+}
+
+/* ── Empty state ──────────────────────────────────────────── */
+.cv-empty-state {
+    text-align: center;
+    padding: var(--cv-space-16) var(--cv-space-4);
+    color: var(--cv-text-muted);
+    font-family: var(--cv-font-serif);
+    font-style: italic;
+    font-size: 1.1rem;
+}
+
