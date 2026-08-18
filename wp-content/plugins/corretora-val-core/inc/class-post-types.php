@@ -56,10 +56,9 @@ class CVC_Post_Types {
             'hierarchical'        => false,
             'menu_position'       => 5,
             'menu_icon'           => 'dashicons-building',
-            'show_in_rest'        => true,
+            'show_in_rest'        => false,
             'supports'            => [
                 'title',
-                'editor',
                 'thumbnail',
                 'excerpt',
                 'revisions',

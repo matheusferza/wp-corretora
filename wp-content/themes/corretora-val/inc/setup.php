@@ -61,3 +61,40 @@ function corretora_val_image_sizes() {
     add_image_size( 'cv-gallery',   1200, 900, true );
 }
 add_action( 'after_setup_theme', 'corretora_val_image_sizes' );
+
+/**
+ * Injeta o item "Imóveis" no menu principal automaticamente,
+ * caso ainda não exista um link para /imoveis/.
+ */
+function corretora_val_inject_imoveis_menu( string $items, stdClass $args ): string {
+    if ( $args->theme_location !== 'primary' ) {
+        return $items;
+    }
+
+    // Só injeta se ainda não houver um link para /imoveis/
+    if ( str_contains( $items, '/imoveis/' ) ) {
+        return $items;
+    }
+
+    $imoveis_url  = home_url( '/imoveis/' );
+    $current_class = is_post_type_archive( 'imovel' ) || is_singular( 'imovel' )
+        ? ' current-menu-item'
+        : '';
+
+    $new_item = sprintf(
+        '<li class="menu-item menu-item-imoveis%s"><a href="%s">%s</a></li>',
+        esc_attr( $current_class ),
+        esc_url( $imoveis_url ),
+        esc_html__( 'Imóveis', 'corretora-val' )
+    );
+
+    // Insere após o primeiro <li> (após "Início")
+    $pos = strpos( $items, '</li>' );
+    if ( $pos !== false ) {
+        return substr( $items, 0, $pos + 5 ) . $new_item . substr( $items, $pos + 5 );
+    }
+
+    return $new_item . $items;
+}
+add_filter( 'wp_nav_menu_items', 'corretora_val_inject_imoveis_menu', 10, 2 );
+

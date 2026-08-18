@@ -194,12 +194,12 @@ class CVC_Admin {
     }
 
     /**
-     * Faz flush dos rewrite rules uma vez após ativação.
+     * Faz flush dos rewrite rules uma vez após ativação ou mudança no CPT.
      */
     public static function maybe_flush_rewrite(): void {
-        if ( ! get_option( 'cvc_flush_rewrite_done' ) ) {
+        if ( get_option( 'cvc_flush_rewrite_done' ) !== CVC_VERSION ) {
             flush_rewrite_rules();
-            update_option( 'cvc_flush_rewrite_done', '1' );
+            update_option( 'cvc_flush_rewrite_done', CVC_VERSION );
         }
     }
 }
