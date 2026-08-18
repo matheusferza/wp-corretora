@@ -1,6 +1,6 @@
 <?php
 /**
- * footer.php — Carrega o partial do rodapé
+ * footer.php — Carrega o partial do rodapéé
  */
 
 if ( ! defined( 'ABSPATH' ) ) {

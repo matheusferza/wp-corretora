@@ -183,7 +183,7 @@ get_header();
 
             </div>
 
-            <a href="https://wa.me/554733000000" target="_blank" rel="noopener noreferrer" class="cv-btn cv-btn--gold cv-btn--xl">
+            <a href="<?php echo esc_url( function_exists( 'cvc_whatsapp_url' ) ? cvc_whatsapp_url() : 'https://wa.me/554733000000' ); ?>" target="_blank" rel="noopener noreferrer" class="cv-btn cv-btn--gold cv-btn--xl">
                 Quero Administrar Meu Imóvel
             </a>
         </div>

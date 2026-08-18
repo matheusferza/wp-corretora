@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 // Constantes do tema
-define( 'CV_THEME_VERSION', '1.0.0' );
+define( 'CV_THEME_VERSION', '1.2.0' );
 define( 'CV_THEME_DIR',     get_template_directory() );
 define( 'CV_THEME_URI',     get_template_directory_uri() );
 

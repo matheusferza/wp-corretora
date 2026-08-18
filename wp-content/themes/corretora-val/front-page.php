@@ -31,7 +31,7 @@ get_header();
                     <a href="#imoveis-destaque" class="cv-btn cv-btn--primary cv-btn--lg">
                         <?php esc_html_e( 'Ver imóveis', 'corretora-val' ); ?>
                     </a>
-                    <a href="https://wa.me/554733000000" class="cv-btn cv-btn--gold cv-btn--lg" target="_blank" rel="noopener">
+                    <a href="<?php echo esc_url( function_exists( 'cvc_whatsapp_url' ) ? cvc_whatsapp_url() : 'https://wa.me/554733000000' ); ?>" class="cv-btn cv-btn--gold cv-btn--lg" target="_blank" rel="noopener">
                         <?php esc_html_e( 'Falar no WhatsApp', 'corretora-val' ); ?>
                     </a>
                 </div>
@@ -212,7 +212,7 @@ get_header();
         <div class="cv-container cv-cta-final">
             <h2 class="cv-h3"><?php esc_html_e( 'Vamos conversar sobre o seu imóvel?', 'corretora-val' ); ?></h2>
             <div class="cv-hero__actions">
-                <a href="https://wa.me/554733000000" class="cv-btn cv-btn--gold cv-btn--lg" target="_blank" rel="noopener">
+                <a href="<?php echo esc_url( function_exists( 'cvc_whatsapp_url' ) ? cvc_whatsapp_url() : 'https://wa.me/554733000000' ); ?>" class="cv-btn cv-btn--gold cv-btn--lg" target="_blank" rel="noopener">
                     <?php esc_html_e( 'Falar no WhatsApp', 'corretora-val' ); ?>
                 </a>
                 <a href="<?php echo esc_url( home_url( '/contato' ) ); ?>" class="cv-btn cv-btn--ghost cv-btn--lg">

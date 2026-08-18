@@ -84,6 +84,121 @@ function cv_classes( array $classes ): string {
 }
 
 /**
+ * Retorna o <img> de capa do imóvel: imagem destacada, primeira foto da
+ * galeria ou um placeholder neutro.
+ *
+ * @param string $size Tamanho da imagem (registrado no tema).
+ * @return string HTML da imagem (já escapado).
+ */
+function cv_get_imovel_cover( string $size = 'cv-card' ): string {
+    $post_id = get_the_ID();
+
+    if ( has_post_thumbnail( $post_id ) ) {
+        return get_the_post_thumbnail( $post_id, $size, [ 'loading' => 'lazy' ] );
+    }
+
+    $gallery = get_post_meta( $post_id, '_cv_galeria', true );
+    $gallery = array_filter( array_map( 'absint', explode( ',', $gallery ) ) );
+
+    if ( $gallery ) {
+        return wp_get_attachment_image( $gallery[0], $size, false, [ 'loading' => 'lazy' ] );
+    }
+
+    return '<span class="cv-card__thumb-fallback" aria-hidden="true"></span>';
+}
+
+/**
+ * Retorna o texto de localização do imóvel (bairro · cidade).
+ * Prefere as taxonomias e cai para os campos de texto livre.
+ */
+function cv_get_imovel_location( int $post_id = 0 ): string {
+    $post_id = $post_id ?: get_the_ID();
+
+    $bairro = get_post_meta( $post_id, '_cv_bairro_texto', true );
+    $cidade = get_post_meta( $post_id, '_cv_cidade_texto', true );
+
+    if ( ! $bairro ) {
+        $bairro_term = get_the_terms( $post_id, 'cv_bairro' );
+        if ( $bairro_term && ! is_wp_error( $bairro_term ) ) {
+            $bairro = $bairro_term[0]->name;
+        }
+    }
+
+    if ( ! $cidade ) {
+        $cidade_term = get_the_terms( $post_id, 'cv_cidade' );
+        if ( $cidade_term && ! is_wp_error( $cidade_term ) ) {
+            $cidade = $cidade_term[0]->name;
+        }
+    }
+
+    return trim( $bairro . ' · ' . $cidade, ' ·' );
+}
+
+/**
+ * Filtra a consulta principal da listagem de imóveis (arquivo + taxonomias)
+ * a partir dos parâmetros GET: busca, operacao, tipo, cidade, bairro e ordem.
+ * Imóveis com status Vendido/Alugado/Inativo ficam ocultos do site.
+ */
+function corretora_val_imoveis_query( WP_Query $query ): WP_Query {
+    if ( is_admin() || ! $query->is_main_query() ) {
+        return $query;
+    }
+
+    $is_archive = is_post_type_archive( 'imovel' );
+    $is_tax     = is_tax( [ 'cv_operacao', 'cv_tipo', 'cv_cidade', 'cv_bairro' ] );
+
+    if ( ! $is_archive && ! $is_tax ) {
+        return $query;
+    }
+
+    $tax_query   = $query->get( 'tax_query' ) ?: [];
+    $taxonomies  = [
+        'operacao' => 'cv_operacao',
+        'tipo'     => 'cv_tipo',
+        'cidade'   => 'cv_cidade',
+        'bairro'   => 'cv_bairro',
+    ];
+
+    foreach ( $taxonomies as $param => $taxonomy ) {
+        $slug = sanitize_title( $_GET[ $param ] ?? '' ); // phpcs:ignore WordPress.Security.NonceVerification
+
+        if ( $slug !== '' ) {
+            $tax_query[] = [
+                'taxonomy' => $taxonomy,
+                'field'    => 'slug',
+                'terms'    => $slug,
+            ];
+        }
+    }
+
+    // Esconde imóveis vendidos/alugados/inativos da vitrine.
+    $tax_query[] = [
+        'taxonomy' => 'cv_status',
+        'field'    => 'slug',
+        'terms'    => [ 'vendido', 'alugado', 'inativo' ],
+        'operator' => 'NOT IN',
+    ];
+
+    $query->set( 'tax_query', $tax_query );
+
+    $busca = sanitize_text_field( $_GET['busca'] ?? '' ); // phpcs:ignore WordPress.Security.NonceVerification
+    if ( $busca !== '' ) {
+        $query->set( 's', $busca );
+    }
+
+    $ordem = sanitize_key( $_GET['ordem'] ?? 'recentes' ); // phpcs:ignore WordPress.Security.NonceVerification
+
+    if ( $ordem === 'preco-asc' || $ordem === 'preco-desc' ) {
+        $query->set( 'meta_key', '_cv_preco' );
+        $query->set( 'orderby', 'meta_value_num' );
+        $query->set( 'order', $ordem === 'preco-asc' ? 'ASC' : 'DESC' );
+    }
+
+    return $query;
+}
+add_filter( 'pre_get_posts', 'corretora_val_imoveis_query' );
+
+/**
  * Emite versões longa e curta do título de itens de menu específicos.
  * CSS controla qual versão é exibida conforme o breakpoint.
  * O span .cv-nav__label-short recebe aria-hidden="true" para não duplicar

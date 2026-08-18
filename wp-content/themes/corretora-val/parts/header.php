@@ -43,7 +43,7 @@ if ( ! defined( 'ABSPATH' ) ) {
             <a href="<?php echo esc_url( home_url( '/administracao' ) ); ?>" class="cv-btn cv-btn--ghost cv-btn--sm">
                 <?php esc_html_e( 'Administração', 'corretora-val' ); ?>
             </a>
-            <a href="https://wa.me/554733000000" target="_blank" rel="noopener noreferrer" class="cv-btn cv-btn--gold cv-btn--sm">
+            <a href="<?php echo esc_url( function_exists( 'cvc_whatsapp_url' ) ? cvc_whatsapp_url() : 'https://wa.me/554733000000' ); ?>" target="_blank" rel="noopener noreferrer" class="cv-btn cv-btn--gold cv-btn--sm">
                 <?php esc_html_e( 'Falar no WhatsApp', 'corretora-val' ); ?>
             </a>
         </div>

@@ -966,13 +966,17 @@ h1, h2, h3, h4, .cv-font-serif {
 }
 
 /* ── Breadcrumb ─────────────────────────────────────────────────
-   RESERVADO — Não em uso (2026-08-11).
-   Removido de page.php: estrutura de navegação plana não justifica
-   breadcrumb (redundante com .current-menu-item no header).
-   Manter as classes para reativação futura caso o site ganhe
-   hierarquia real de páginas (Blog > Categoria > Post, por ex.).
+   Reativado em 2026-08-18 para a página de detalhe do imóvel
+   (single-imovel.php), que possui hierarquia Início > Imóveis > Imóvel.
+   Não é usado nas páginas institucionais (navegação plana).
    ────────────────────────────────────────────────────────────── */
-/*
+.cv-breadcrumb {
+    padding-block: var(--cv-space-6);
+    margin-top: var(--cv-header-h);
+    border-bottom: 1px solid var(--cv-border);
+    background: var(--cv-bg-primary);
+}
+
 .cv-breadcrumb__list {
     display: flex;
     align-items: center;
@@ -1012,7 +1016,6 @@ h1, h2, h3, h4, .cv-font-serif {
     color: var(--cv-text-primary);
     font-weight: 600;
 }
-*/
 
 /* ── Main / Content area ───────────────────────────────────── */
 .cv-main {
@@ -1270,5 +1273,421 @@ h1, h2, h3, h4, .cv-font-serif {
 
     .cv-page-content {
         max-width: 100%;
+    }
+}
+
+/* ================================================================
+   Imóveis — Listagem, Filtros, Detalhe, Galeria e Formulário (v1.2.0)
+   ================================================================ */
+
+/* ── Fallback de capa (sem imagem) ────────────────────────── */
+.cv-card__thumb-fallback {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, var(--cv-purple-soft) 0%, var(--cv-purple-deep) 100%);
+}
+
+.cv-card__badge--static {
+    position: static;
+    display: inline-block;
+    margin-right: var(--cv-space-2);
+}
+
+.cv-card__badge--gold {
+    background: rgba(181, 138, 58, 0.9);
+    color: #fff;
+    border-color: rgba(216, 189, 130, 0.5);
+}
+
+/* ── Listagem & Filtros ───────────────────────────────────── */
+.cv-listing {
+    padding-block: var(--cv-space-12);
+}
+
+.cv-filters {
+    margin-bottom: var(--cv-space-8);
+    background: var(--cv-surface-white);
+    border: 1px solid var(--cv-border);
+    border-radius: var(--cv-radius-md);
+    padding: var(--cv-space-6);
+    box-shadow: var(--cv-shadow-sm);
+}
+
+.cv-filters__row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--cv-space-3);
+}
+
+.cv-filters__search {
+    flex: 1 1 220px;
+}
+
+.cv-filters input[type="search"],
+.cv-filters select {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid var(--cv-border);
+    border-radius: var(--cv-radius-sm);
+    background: var(--cv-bg-primary);
+    color: var(--cv-text-primary);
+    font-family: var(--cv-font-sans);
+    font-size: 0.9rem;
+    transition: border-color var(--cv-transition), box-shadow var(--cv-transition);
+}
+
+.cv-filters input[type="search"]:focus,
+.cv-filters select:focus {
+    outline: none;
+    border-color: var(--cv-gold-main);
+    box-shadow: 0 0 0 3px rgba(181, 138, 58, 0.15);
+}
+
+.cv-filters__field {
+    flex: 1 1 150px;
+    min-width: 130px;
+}
+
+.cv-filters .cv-btn {
+    flex: 0 0 auto;
+}
+
+.cv-pagination {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: var(--cv-space-2);
+    margin-top: var(--cv-space-12);
+}
+
+.cv-pagination .page-numbers {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 42px;
+    height: 42px;
+    padding: 0 var(--cv-space-3);
+    border: 1px solid var(--cv-border);
+    border-radius: var(--cv-radius-sm);
+    background: var(--cv-surface-white);
+    color: var(--cv-purple-deep);
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all var(--cv-transition);
+}
+
+.cv-pagination .page-numbers:hover,
+.cv-pagination .page-numbers.current {
+    background: var(--cv-purple-main);
+    border-color: var(--cv-purple-main);
+    color: #fff;
+}
+
+/* ── Detalhe do imóvel ────────────────────────────────────── */
+.cv-imovel-header {
+    padding-block: var(--cv-space-10) var(--cv-space-8);
+}
+
+.cv-imovel-header__badges {
+    margin-bottom: var(--cv-space-4);
+}
+
+.cv-imovel-header__title {
+    margin-bottom: var(--cv-space-3);
+}
+
+.cv-imovel-header__location {
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--cv-gold-main);
+}
+
+.cv-imovel-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 380px;
+    gap: var(--cv-space-10);
+    align-items: start;
+}
+
+.cv-imovel-main {
+    min-width: 0;
+}
+
+.cv-imovel-aside {
+    position: sticky;
+    top: calc(var(--cv-header-h) + var(--cv-space-6));
+    display: flex;
+    flex-direction: column;
+    gap: var(--cv-space-8);
+}
+
+.cv-imovel-aside__card {
+    background: var(--cv-surface-white);
+    border: 1px solid var(--cv-border);
+    border-radius: var(--cv-radius-md);
+    padding: var(--cv-space-8);
+    box-shadow: var(--cv-shadow);
+}
+
+.cv-imovel-aside__price {
+    font-family: var(--cv-font-sans);
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--cv-purple-main);
+    margin-bottom: var(--cv-space-4);
+}
+
+.cv-imovel-aside__fees {
+    margin-bottom: var(--cv-space-6);
+    border-top: 1px solid var(--cv-border);
+    padding-top: var(--cv-space-4);
+}
+
+.cv-imovel-aside__fees div {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--cv-space-3);
+    font-size: 0.875rem;
+    padding-block: var(--cv-space-1);
+}
+
+.cv-imovel-aside__fees dt {
+    color: var(--cv-text-muted);
+}
+
+.cv-imovel-aside__fees dd {
+    font-weight: 600;
+    color: var(--cv-text-primary);
+}
+
+.cv-imovel-aside__card .cv-btn + .cv-btn {
+    margin-top: var(--cv-space-3);
+}
+
+.cv-imovel-section {
+    padding-block: var(--cv-space-10);
+    border-bottom: 1px solid var(--cv-border);
+}
+
+.cv-imovel-section h2 {
+    margin-bottom: var(--cv-space-6);
+}
+
+.cv-imovel-description p {
+    margin-bottom: var(--cv-space-4);
+    color: var(--cv-text-primary);
+}
+
+/* ── Galeria ──────────────────────────────────────────────── */
+.cv-gallery {
+    border-radius: var(--cv-radius-md);
+    overflow: hidden;
+    border: 1px solid var(--cv-border);
+    background: var(--cv-bg-secondary);
+}
+
+.cv-gallery__main {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+}
+
+.cv-gallery__main img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cv-gallery__thumbs {
+    display: flex;
+    gap: var(--cv-space-2);
+    padding: var(--cv-space-3);
+    overflow-x: auto;
+    background: var(--cv-bg-primary);
+    border-top: 1px solid var(--cv-border);
+}
+
+.cv-gallery__thumb {
+    flex: 0 0 auto;
+    width: 84px;
+    height: 64px;
+    border-radius: var(--cv-radius-sm);
+    overflow: hidden;
+    border: 2px solid transparent;
+    opacity: 0.75;
+    transition: opacity var(--cv-transition), border-color var(--cv-transition);
+}
+
+.cv-gallery__thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.cv-gallery__thumb:hover {
+    opacity: 1;
+}
+
+.cv-gallery__thumb.is-active {
+    border-color: var(--cv-gold-main);
+    opacity: 1;
+}
+
+/* ── Features ─────────────────────────────────────────────── */
+.cv-imovel-features {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: var(--cv-space-4);
+}
+
+.cv-imovel-features li {
+    display: flex;
+    align-items: center;
+    gap: var(--cv-space-3);
+    background: var(--cv-surface-white);
+    border: 1px solid var(--cv-border);
+    border-radius: var(--cv-radius);
+    padding: var(--cv-space-4);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--cv-text-primary);
+}
+
+.cv-imovel-features__icon {
+    display: inline-flex;
+    color: var(--cv-gold-main);
+    flex-shrink: 0;
+}
+
+.cv-imovel-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--cv-space-3);
+}
+
+.cv-imovel-map {
+    border-radius: var(--cv-radius-md);
+    overflow: hidden;
+    border: 1px solid var(--cv-border);
+    line-height: 0;
+}
+
+.cv-imovel-map iframe {
+    display: block;
+}
+
+/* ── Relacionados ─────────────────────────────────────────── */
+.cv-imovel-related {
+    padding-top: var(--cv-space-16);
+}
+
+.cv-imovel-related h2 {
+    margin-bottom: var(--cv-space-8);
+}
+
+/* ── Formulário de lead ───────────────────────────────────── */
+.cv-lead-form {
+    background: var(--cv-surface-white);
+    border: 1px solid var(--cv-border);
+    border-radius: var(--cv-radius-md);
+    padding: var(--cv-space-8);
+    box-shadow: var(--cv-shadow);
+}
+
+.cv-lead-form__title {
+    font-family: var(--cv-font-serif);
+    font-size: 1.35rem;
+    color: var(--cv-purple-deep);
+    margin-bottom: var(--cv-space-6);
+}
+
+.cv-form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--cv-space-4);
+}
+
+.cv-form-field {
+    margin-bottom: var(--cv-space-4);
+}
+
+.cv-form-field label {
+    display: block;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--cv-text-primary);
+    margin-bottom: var(--cv-space-1);
+}
+
+.cv-form-field input,
+.cv-form-field textarea {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid var(--cv-border);
+    border-radius: var(--cv-radius-sm);
+    background: var(--cv-bg-primary);
+    color: var(--cv-text-primary);
+    font-family: var(--cv-font-sans);
+    font-size: 0.9rem;
+    transition: border-color var(--cv-transition), box-shadow var(--cv-transition);
+}
+
+.cv-form-field textarea {
+    resize: vertical;
+}
+
+.cv-form-field input:focus,
+.cv-form-field textarea:focus {
+    outline: none;
+    border-color: var(--cv-gold-main);
+    box-shadow: 0 0 0 3px rgba(181, 138, 58, 0.15);
+}
+
+.cv-lead-hp {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+}
+
+.cv-lead-form__status {
+    margin-top: var(--cv-space-4);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--cv-success);
+    min-height: 1.4em;
+}
+
+.cv-lead-form__status.is-error {
+    color: var(--cv-error);
+}
+
+/* ── Responsivo: listagem e detalhe ───────────────────────── */
+@media (max-width: 992px) {
+    .cv-imovel-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .cv-imovel-aside {
+        position: static;
+    }
+}
+
+@media (max-width: 640px) {
+    .cv-filters__row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .cv-filters__field {
+        min-width: 0;
+    }
+
+    .cv-form-row {
+        grid-template-columns: 1fr;
     }
 }

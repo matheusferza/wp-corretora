@@ -40,6 +40,17 @@ function corretora_val_enqueue_assets() {
         'nonce'   => wp_create_nonce( 'cv_nonce' ),
         'siteUrl' => get_site_url(),
     ] );
+
+    // Galeria da página de detalhe do imóvel
+    if ( is_singular( 'imovel' ) ) {
+        wp_enqueue_script(
+            'corretora-val-gallery',
+            CV_THEME_URI . '/assets/js/gallery.js',
+            [],
+            CV_THEME_VERSION,
+            true
+        );
+    }
 }
 add_action( 'wp_enqueue_scripts', 'corretora_val_enqueue_assets' );
 

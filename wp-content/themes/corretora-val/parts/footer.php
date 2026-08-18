@@ -52,8 +52,8 @@ if ( ! defined( 'ABSPATH' ) ) {
                 <h3 class="cv-footer__col-title"><?php esc_html_e( 'Atendimento', 'corretora-val' ); ?></h3>
                 <address style="font-style:normal; line-height: 1.8; font-size: 0.875rem; color: rgba(255,255,255,0.75);">
                     <p>Balneário Camboriú e Camboriú — SC</p>
-                    <p><a href="https://wa.me/554733000000" target="_blank" rel="noopener noreferrer" style="color:var(--cv-gold-light); font-weight:600;">(47) 3300-0000 / WhatsApp</a></p>
-                    <p><a href="mailto:contato@corretoraval.com.br" style="color:rgba(255,255,255,0.75);">contato@corretoraval.com.br</a></p>
+                    <p><a href="<?php echo esc_url( function_exists( 'cvc_whatsapp_url' ) ? cvc_whatsapp_url() : 'https://wa.me/554733000000' ); ?>" target="_blank" rel="noopener noreferrer" style="color:var(--cv-gold-light); font-weight:600;"><?php echo esc_html( function_exists( 'cvc_get_setting' ) ? cvc_get_setting( 'whatsapp_display' ) : '(47) 3300-0000' ); ?> / WhatsApp</a></p>
+                    <p><a href="mailto:<?php echo esc_attr( function_exists( 'cvc_get_setting' ) ? cvc_get_setting( 'contact_email' ) : 'contato@corretoraval.com.br' ); ?>" style="color:rgba(255,255,255,0.75);"><?php echo esc_html( function_exists( 'cvc_get_setting' ) ? cvc_get_setting( 'contact_email' ) : 'contato@corretoraval.com.br' ); ?></a></p>
                     <p style="margin-top:8px; color:var(--cv-gold-light); font-weight:600;">CRECI/SC 56372-F</p>
                 </address>
             </div>

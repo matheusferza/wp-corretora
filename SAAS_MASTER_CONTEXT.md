@@ -33,7 +33,7 @@ O projeto deve evoluir de um **protÃ³tipo visual / MVP demonstrÃ¡vel** para uma 
 - Coordenadores de equipes.
 - Corretores de imÃ³veis.
 
-### Proposta de valor
+### PropÃ§Ã£osta de valor
 
 > **Uma central inteligente para transformar leads em negÃ³cios, organizar imÃ³veis e dar ao gestor visÃ£o total da operaÃ§Ã£o.**
 
@@ -425,7 +425,7 @@ Novo
 Contato iniciado
 Qualificado
 Visita agendada
-Proposta
+PropÃ§Ã£osta
 NegociaÃ§Ã£o
 Fechado
 Perdido
@@ -847,10 +847,10 @@ Definir:
 - Marca
 - PÃºblico
 - Problema
-- Proposta de valor
+- PropÃ§Ã£osta de valor
 - Personas
 - Modelo de negÃ³cio
-- Escopo do MVP
+- EscopÃ§Ã£o do MVP
 
 ## Fase 1 â€” Design
 
@@ -1049,7 +1049,7 @@ Antes de gerar qualquer cÃ³digo:
 7. SÃ³ entÃ£o implemente.
 
 NÃ£o criar cÃ³digo desnecessÃ¡rio.
-NÃ£o inventar funcionalidades fora do escopo sem registrar como sugestÃ£o.
+NÃ£o inventar funcionalidades fora do escopÃ§Ã£o sem registrar como sugestÃ£o.
 ```
 
 ---
@@ -1087,7 +1087,7 @@ Para cada problema encontrado:
 - explique o problema;
 - classifique severidade;
 - explique impacto;
-- proponha soluÃ§Ã£o;
+- propÃ§Ã£onha soluÃ§Ã£o;
 - nÃ£o altere nada sem justificar.
 
 Depois produza uma lista priorizada:
@@ -1124,7 +1124,7 @@ Avalie:
 Procure problemas que um usuÃ¡rio comum perceberia,
 mas tambÃ©m problemas que somente um designer experiente identificaria.
 
-Proponha melhorias concretas.
+PropÃ§Ã£onha melhorias concretas.
 
 NÃ£o transforme o produto em um design excessivamente complexo.
 Priorize clareza, velocidade e conversÃ£o.
@@ -1275,7 +1275,7 @@ Banco:
 AutenticaÃ§Ã£o:
 Storage:
 E-mail:
-WhatsApp: PENDENTE DE VALIDAÃ‡ÃƒO â€” nÃºmero de WhatsApp ainda nÃ£o confirmado pela cliente. Placeholder atual: 554733000000. Substituir em TODOS os locais (header, footer, todas as pÃ¡ginas) assim que a Valdete fornecer o nÃºmero real. (ALTA PRIORIDADE)
+WhatsApp: PENDENTE DE VALIDAÃ‡ÃƒO â€” nÃºmero de WhatsApp ainda nÃ£o confirmado pela cliente. **Centralizado em ConfiguraÃ§Ãµes â†’ Corretora Val** (o header e o footer jÃ¡ o leem de lÃ¡; default atual: 554733000000). A partir de agora basta atualizar o campo na tela de configuraÃ§Ãµes â€” nÃ£o Ã© mais necessÃ¡rio alterar cÃ³digo. (ALTA PRIORIDADE)
 Gateway de pagamento:
 Analytics:
 Error tracking:
@@ -1444,8 +1444,8 @@ Antes de gerar dezenas de telas, fechar primeiro:
 
 1. Nome e posicionamento do SaaS.
 2. Persona principal.
-3. Proposta de valor.
-4. Escopo do MVP.
+3. PropÃ§Ã£osta de valor.
+4. EscopÃ§Ã£o do MVP.
 5. Sitemap.
 6. Fluxos principais.
 7. Design system.
@@ -1492,7 +1492,7 @@ O site deve atender simultaneamente a:
 - ApresentaÃ§Ã£o institucional da marca.
 - PreparaÃ§Ã£o para futuras expansÃµes digitais.
 
-## 23.3 Escopo jÃ¡ definido pela cliente
+## 23.3 EscopÃ§Ã£o jÃ¡ definido pela cliente
 
 A cliente informou que jÃ¡ possui:
 
@@ -1649,7 +1649,7 @@ Futura camada de inteligÃªncia artificial da Corretora Val, potencialmente aplic
 - Busca de imÃ³veis.
 - QualificaÃ§Ã£o de leads.
 - ConteÃºdo.
-- AnÃ¡lise de oportunidades.
+- AnÃ¡lise de opÃ§Ã£ortunidades.
 - Suporte ao proprietÃ¡rio.
 - AutomaÃ§Ã£o operacional.
 
@@ -1744,6 +1744,28 @@ Quando uma informaÃ§Ã£o nÃ£o estiver definida, marcar como **PENDENTE DE VALIDAÃ
 
 # 24. DECISÃ•ES REGISTRADAS
 
+### 2026-08-18 â€” Aprimoramento do Painel Administrativo (wp-admin)
+
+**DecisÃ£o:** Aprimorar o painel administrativo nativo do WordPress (opÃ§Ã£o A escolhida pelo usuÃ¡rio) em vez de construir um painel separado ou reescrever o SaaS. O wp-admin jÃ¡ Ã© o painel de gestÃ£o e foi customizado via plugin `corretora-val-core` (v1.1.0).
+
+**Alterado:**
+- `inc/class-meta-fields.php`: meta box do imÃ³vel reorganizada em seÃ§Ãµes (IdentificaÃ§Ã£o, Financeiro, CaracterÃ­sticas, LocalizaÃ§Ã£o, MÃ­dia, OpÃ§Ãµes) e **completada com os 8 campos que existiam no schema mas nÃ£o eram renderizados**: `numero`, `complemento`, `estado`, `cidade_texto`, `andar`, `total_andares`, `mapa_lat`, `mapa_lng`.
+- Novo campo de **galeria de fotos** (`_cv_galeria`, armazena IDs de anexos separados por vÃ­rgula) com integraÃ§Ã£o `wp.media` no editor. Primeira foto da galeria serve de capa quando nÃ£o hÃ¡ imagem destacada. Script: `assets/js/gallery.js`.
+- Novo `inc/class-settings.php`: pÃ¡gina **ConfiguraÃ§Ãµes â†’ Corretora Val** com WhatsApp (nÃºmero + exibiÃ§Ã£o), e-mail de contato, Instagram, Facebook e a opÃ§Ã£o "Painel simplificado". Helpers globais: `cvc_get_setting()` e `cvc_whatsapp_url()`.
+- `parts/header.php` e `parts/footer.php`: substituÃ­ram o WhatsApp hardcoded `554733000000` pelos valores centralizados nas configuraÃ§Ãµes (com fallback para o placeholder atual).
+- Novo `inc/class-dashboard.php`: dashboard widget **"Corretora Val â€” Resumo da OperaÃ§Ã£o"** com total de imÃ³veis, publicados, rascunhos, destaques e distribuiÃ§Ã£o por status.
+- `inc/class-admin.php`: colunas ordenÃ¡veis de preÃ§o/cÃ³digo agora funcionam de verdade via `pre_get_posts` (`meta_value_num`/`meta_value`); coluna "Destaque" usa dashicon em vez de emoji; estilos da galeria adicionados.
+- `corretora-val-core.php`: versÃ£o bumpada para **1.1.0** e novos mÃ³dulos carregados.
+
+**DecisÃµes:**
+- WhatsApp Ã© gerenciado em um Ãºnico lugar (ConfiguraÃ§Ãµes â†’ Corretora Val). O placeholder `554733000000` permanece como default atÃ© a cliente confirmar o nÃºmero real.
+- "Painel simplificado" sÃ³ oculta menus (ComentÃ¡rios, Ferramentas, Plugins) para usuÃ¡rios **nÃ£o administradores**, para nÃ£o bloquear a dona do site.
+- Galeria usa ID de anexos (sem duplicar arquivos), exposta na REST API como string.
+
+**PrÃ³ximos passos sugeridos:**
+- Templates front-end do imÃ³vel: `single-imovel.php` (detalhe), `archive-imovel.php` (listagem) e templates de taxonomia com busca/filtros.
+- FormulÃ¡rio de contato/captaÃ§Ã£o de proprietÃ¡rios com endpoint de recebimento de leads.
+
 ### 2026-08-11 â€” CorreÃ§Ã£o histÃ³rica
 
 **DecisÃ£o:** corrigir o inÃ­cio da trajetÃ³ria imobiliÃ¡ria da Valdete GonÃ§alves de Melo de **1989 para 1990**.
@@ -1776,7 +1798,7 @@ Quando uma informaÃ§Ã£o nÃ£o estiver definida, marcar como **PENDENTE DE VALIDAÃ
 
 Ao receber este documento, uma nova IA deve:
 
-1. Ler o documento inteiro antes de propor alteraÃ§Ãµes estruturais.
+1. Ler o documento inteiro antes de propÃ§Ã£or alteraÃ§Ãµes estruturais.
 2. Diferenciar a **arquitetura SaaS genÃ©rica** do **site pÃºblico da Corretora Val** (que Ã© uma ImobiliÃ¡ria Boutique).
 3. NÃ£o substituir decisÃµes jÃ¡ aprovadas sem justificar a mudanÃ§a.
 4. Considerar `1990` como o ano oficial da trajetÃ³ria imobiliÃ¡ria da Valdete.
@@ -1837,129 +1859,129 @@ Ao receber este documento, uma nova IA deve:
 
 **CorreÃ§Ã£o Aplicada:**
 1. Criados os arquivos nativos `header.php` e `footer.php` na raiz do tema `wp-content/themes/corretora-val/`, que invocam `cv_get_part('header')` e `cv_get_part('footer')`.
-2. Removidas as chamadas duplicadas diretas `cv_get_part()` de `front-page.php`, `index.php` e `templates/home.php`, delegando exclusivamente Ã s funÃ§Ãµes padronizadas `get_header()` e `get_footer()`.
+2. Removidas as chamadas duplicadas diretas `cv_get_part()` de `front-page.php`, `index.php` e `templates/home.php`, delegando exclusivamente Ã s funÃ§Ãµes padrÃ£onizadas `get_header()` e `get_footer()`.
 3. Ajustado o estilo da seÃ§Ã£o `.cv-hero` em `main.css` para utilizar `min-height: 100dvh` (em conformidade com a regra de viewport mobile do Master Context).
 
 
 
 
 
-### 2026-08-11 — Criação de page.php e Páginas Institucionais
+### 2026-08-11 ï¿½ Criaï¿½ï¿½o de page.php e Pï¿½ginas Institucionais
 
-**Causa Raiz Confirmada:** Assim como o bug "Hello World" da home, as 8 páginas institucionais (Quem Somos, Venda, Locação Anual, Temporada, Administração, Histórias, Blog, Contato) não possuíam template específico no tema. O WordPress caía para o fallback index.php (loop de posts), exibindo "Nenhum conteúdo encontrado" no lugar do layout institucional correto.
+**Causa Raiz Confirmada:** Assim como o bug "Hello World" da home, as 8 pï¿½ginas institucionais (Quem Somos, Venda, Locaï¿½ï¿½o Anual, Temporada, Administraï¿½ï¿½o, Histï¿½rias, Blog, Contato) nï¿½o possuï¿½am template especï¿½fico no tema. O WordPress caï¿½a para o fallback index.php (loop de posts), exibindo "Nenhum conteï¿½do encontrado" no lugar do layout institucional correto.
 
-**Correção Aplicada:**
-1. Criado wp-content/themes/corretora-val/page.php — template padrão para todas as páginas institucionais.
-2. Estrutura do template: get_header() ? Hero com Featured Image (opcional) ? Page Header com H1 e Breadcrumb (Início › [Página]) ? <main> com área de leitura max-width 740px (cv-page-content) suportando 	he_content() / Gutenberg nativamente ? estado vazio marcado como <!-- PENDENTE DE VALIDAÇÃO --> ? get_footer().
-3. Adicionados estilos em main.css (seção "Páginas Institucionais — v1.0.0"): .cv-page-hero, .cv-page-header, .cv-breadcrumb, .cv-page-content com tipografia de leitura confortável, suporte a blocos Gutenberg e responsividade mobile.
+**Correï¿½ï¿½o Aplicada:**
+1. Criado wp-content/themes/corretora-val/page.php ï¿½ template padrï¿½o para todas as pï¿½ginas institucionais.
+2. Estrutura do template: get_header() ? Hero com Featured Image (opcional) ? Page Header com H1 e Breadcrumb (Inï¿½cio ï¿½ [Pï¿½gina]) ? <main> com ï¿½rea de leitura max-width 740px (cv-page-content) suportando 	he_content() / Gutenberg nativamente ? estado vazio marcado como <!-- PENDENTE DE VALIDAï¿½ï¿½O --> ? get_footer().
+3. Adicionados estilos em main.css (seï¿½ï¿½o "Pï¿½ginas Institucionais ï¿½ v1.0.0"): .cv-page-hero, .cv-page-header, .cv-breadcrumb, .cv-page-content com tipografia de leitura confortï¿½vel, suporte a blocos Gutenberg e responsividade mobile.
 4. Commit: eat: cria page.php institucional com breadcrumb, hero opcional e area de leitura boutique
 
-**Regra de Governança:** Não foi inserido conteúdo institucional no template. As 8 páginas exibem estado vazio <!-- PENDENTE DE VALIDAÇÃO --> até preenchimento via editor WordPress.
+**Regra de Governanï¿½a:** Nï¿½o foi inserido conteï¿½do institucional no template. As 8 pï¿½ginas exibem estado vazio <!-- PENDENTE DE VALIDAï¿½ï¿½O --> atï¿½ preenchimento via editor WordPress.
 
-### 2026-08-11 — Correção de Duplicação no Header e Responsividade em Telas Intermediárias
+### 2026-08-11 ï¿½ Correï¿½ï¿½o de Duplicaï¿½ï¿½o no Header e Responsividade em Telas Intermediï¿½rias
 
-**Problema 1 — Duplicação de "Administração"**
-- Causa raiz confirmada: o item "Administração" existia simultaneamente no wp_nav_menu() (location 'primary') E como botão CTA hardcoded em .cv-header__actions (linha 43 de parts/header.php).
-- **Decisão UX (definitiva):** "Administração" é um CTA de negócio para captação de proprietários, funcionalmente diferente de um item de navegação comum. Mantido como botão pill/ghost em .cv-header__actions. Removido do Menu Principal via scratch/remove_admin_menu_item.php (deletou o nav_menu_item ID: 22).
-- O menu principal exibe agora 7 itens: INÍCIO, QUEM SOMOS, VENDA, LOCAÇÃO ANUAL, TEMPORADA, HISTÓRIAS, BLOG, CONTATO.
+**Problema 1 ï¿½ Duplicaï¿½ï¿½o de "Administraï¿½ï¿½o"**
+- Causa raiz confirmada: o item "Administraï¿½ï¿½o" existia simultaneamente no wp_nav_menu() (location 'primary') E como botï¿½o CTA hardcoded em .cv-header__actions (linha 43 de parts/header.php).
+- **Decisï¿½o UX (definitiva):** "Administraï¿½ï¿½o" ï¿½ um CTA de negï¿½cio para captaï¿½ï¿½o de proprietï¿½rios, funcionalmente diferente de um item de navegaï¿½ï¿½o comum. Mantido como botï¿½o pill/ghost em .cv-header__actions. Removido do Menu Principal via scratch/remove_admin_menu_item.php (deletou o nav_menu_item ID: 22).
+- O menu principal exibe agora 7 itens: INï¿½CIO, QUEM SOMOS, VENDA, LOCAï¿½ï¿½O ANUAL, TEMPORADA, HISTï¿½RIAS, BLOG, CONTATO.
 
-**Problema 2 — Wrap em telas intermediárias (1025px–1280px)**
-- Causa raiz: com 7 itens de menu + logo + 2 botões CTA, o header não cabia em uma linha com gap: 2rem nos itens antes do colapso em 1024px.
-- Correções aplicadas em main.css:
+**Problema 2 ï¿½ Wrap em telas intermediï¿½rias (1025pxï¿½1280px)**
+- Causa raiz: com 7 itens de menu + logo + 2 botï¿½es CTA, o header nï¿½o cabia em uma linha com gap: 2rem nos itens antes do colapso em 1024px.
+- Correï¿½ï¿½es aplicadas em main.css:
   - white-space: nowrap em .cv-nav__list li a (elimina quebra de texto em cada link).
-  - lex-shrink: 0 em cada li do menu (itens não comprimem — vão para burger antes disso).
-  - lex-shrink: 0 em .cv-header__actions (bloco CTA sempre visível quando não colapsa).
-  - Media query intermediária (min-width: 1025px) and (max-width: 1280px): reduz gap para --cv-space-3, font-size dos links para  .6875rem (11px), compacta botões CTA.
-  - Burger menu antecipado de 1024px para 1280px — elimina o estado quebrado intermediário.
-  - Nota: o breakpoint 1024px do footer grid permanece inalterado (é independente do header).
+  - lex-shrink: 0 em cada li do menu (itens nï¿½o comprimem ï¿½ vï¿½o para burger antes disso).
+  - lex-shrink: 0 em .cv-header__actions (bloco CTA sempre visï¿½vel quando nï¿½o colapsa).
+  - Media query intermediï¿½ria (min-width: 1025px) and (max-width: 1280px): reduz gap para --cv-space-3, font-size dos links para  .6875rem (11px), compacta botï¿½es CTA.
+  - Burger menu antecipado de 1024px para 1280px ï¿½ elimina o estado quebrado intermediï¿½rio.
+  - Nota: o breakpoint 1024px do footer grid permanece inalterado (ï¿½ independente do header).
 
-### 2026-08-11 — Revisão do Breakpoint do Header e Acessibilidade de Fonte
+### 2026-08-11 ï¿½ Revisï¿½o do Breakpoint do Header e Acessibilidade de Fonte
 
-**Revisão solicitada:** O font-size de 11px (0.6875rem) aplicado na faixa intermediária estava abaixo do mínimo recomendado por WCAG (12px) e boas práticas de navegação.
+**Revisï¿½o solicitada:** O font-size de 11px (0.6875rem) aplicado na faixa intermediï¿½ria estava abaixo do mï¿½nimo recomendado por WCAG (12px) e boas prï¿½ticas de navegaï¿½ï¿½o.
 
-**Análise de espaço (cálculo real por largura):**
-| Largura | Disponível | Menu 8 itens @13px + gap 12px | Logo | Actions | Total | Margem |
+**Anï¿½lise de espaï¿½o (cï¿½lculo real por largura):**
+| Largura | Disponï¿½vel | Menu 8 itens @13px + gap 12px | Logo | Actions | Total | Margem |
 |---|---|---|---|---|---|---|
-| 1024px | 976px | 540px (LOCAÇÃO ANUAL) | 140px | 272px | ~968px | 8px (apertado) |
-| 1121px | 1073px | 497px (LOCAÇÃO abreviado) | 140px | 272px | ~941px | 132px ? |
-| 1366px | 1318px | 540px (LOCAÇÃO ANUAL completo) | 140px | 272px | ~968px | 350px ? |
+| 1024px | 976px | 540px (LOCAï¿½ï¿½O ANUAL) | 140px | 272px | ~968px | 8px (apertado) |
+| 1121px | 1073px | 497px (LOCAï¿½ï¿½O abreviado) | 140px | 272px | ~941px | 132px ? |
+| 1366px | 1318px | 540px (LOCAï¿½ï¿½O ANUAL completo) | 140px | 272px | ~968px | 350px ? |
 
-**Decisões aplicadas:**
-1. **Font-size mantido em 13px (0.8125rem) em todas as telas** — sem redução abaixo de 12px. WCAG respeitado.
-2. **Abreviação "Locação Anual" ? "Locação" no range 1121–1365px** via filtro 
-av_menu_item_title em inc/helpers.php. Implementação: dois <span> sobrepostos (.cv-nav__label-full / .cv-nav__label-short); o span curto tem ria-hidden="true" para não duplicar leitura de tela. Mobile drawer sempre exibe o texto completo (!important no CSS).
-3. **Burger breakpoint: 1120px** (era 1280px — desnecessariamente alto). Justificativa: abaixo de 1121px o menu de 8 itens não cabe sem comprimir fonte abaixo do mínimo WCAG, mesmo com gap mínimo.
+**Decisï¿½es aplicadas:**
+1. **Font-size mantido em 13px (0.8125rem) em todas as telas** ï¿½ sem reduï¿½ï¿½o abaixo de 12px. WCAG respeitado.
+2. **Abreviaï¿½ï¿½o "Locaï¿½ï¿½o Anual" ? "Locaï¿½ï¿½o" no range 1121ï¿½1365px** via filtro 
+av_menu_item_title em inc/helpers.php. Implementaï¿½ï¿½o: dois <span> sobrepostos (.cv-nav__label-full / .cv-nav__label-short); o span curto tem ria-hidden="true" para nï¿½o duplicar leitura de tela. Mobile drawer sempre exibe o texto completo (!important no CSS).
+3. **Burger breakpoint: 1120px** (era 1280px ï¿½ desnecessariamente alto). Justificativa: abaixo de 1121px o menu de 8 itens nï¿½o cabe sem comprimir fonte abaixo do mï¿½nimo WCAG, mesmo com gap mï¿½nimo.
 4. **Overflow:hidden removido** do .cv-header__inner (poderia cortar shadow/dropdown).
-5. Botões CTA no range 1121–1365px: padding reduzido, mas font-size mínimo de 12px (0.75rem).
+5. Botï¿½es CTA no range 1121ï¿½1365px: padding reduzido, mas font-size mï¿½nimo de 12px (0.75rem).
 
 **Arquivos alterados:**
-- inc/helpers.php — filtro cv_nav_abbreviate_item_title adicionado.
-- ssets/css/main.css — breakpoints reestruturados; spans de abreviação controlados por CSS.
+- inc/helpers.php ï¿½ filtro cv_nav_abbreviate_item_title adicionado.
+- ssets/css/main.css ï¿½ breakpoints reestruturados; spans de abreviaï¿½ï¿½o controlados por CSS.
 
-### 2026-08-11 — Remoção do Breadcrumb em Páginas Institucionais (Reversão)
+### 2026-08-11 ï¿½ Remoï¿½ï¿½o do Breadcrumb em Pï¿½ginas Institucionais (Reversï¿½o)
 
-**Contexto:** O breadcrumb ("Início › Nome da Página") havia sido adicionado anteriormente em page.php. Como o site possui estrutura de navegação plana (todas as páginas são de 1º nível, sem subpáginas), a exibição do breadcrumb era redundante em relação ao menu principal, que já sinaliza visualmente a página ativa via .current-menu-item.
+**Contexto:** O breadcrumb ("Inï¿½cio ï¿½ Nome da Pï¿½gina") havia sido adicionado anteriormente em page.php. Como o site possui estrutura de navegaï¿½ï¿½o plana (todas as pï¿½ginas sï¿½o de 1ï¿½ nï¿½vel, sem subpï¿½ginas), a exibiï¿½ï¿½o do breadcrumb era redundante em relaï¿½ï¿½o ao menu principal, que jï¿½ sinaliza visualmente a pï¿½gina ativa via .current-menu-item.
 
-**Ações realizadas:**
+**Aï¿½ï¿½es realizadas:**
 1. **page.php**: Removido o bloco <nav class="cv-breadcrumb">. O H1 renderiza limpo dentro do cv-page-header.
-2. **ssets/css/main.css**: Zerado margin-top do .cv-page-header__title para eliminar o vão que existia abaixo do breadcrumb.
-3. **Decisão de CSS**: As regras .cv-breadcrumb foram mantidas no CSS porém **comentadas**, reservando o componente para reativação futura no caso de inclusão de páginas hierárquicas (ex: Blog > Categoria > Post).
+2. **ssets/css/main.css**: Zerado margin-top do .cv-page-header__title para eliminar o vï¿½o que existia abaixo do breadcrumb.
+3. **Decisï¿½o de CSS**: As regras .cv-breadcrumb foram mantidas no CSS porï¿½m **comentadas**, reservando o componente para reativaï¿½ï¿½o futura no caso de inclusï¿½o de pï¿½ginas hierï¿½rquicas (ex: Blog > Categoria > Post).
 
-### 2026-08-11 — Conteúdo Institucional da Página "Administração" (ID 13, /administracao)
+### 2026-08-11 ï¿½ Conteï¿½do Institucional da Pï¿½gina "Administraï¿½ï¿½o" (ID 13, /administracao)
 
-**Status:** Publicada com Conteúdo Institucional Base (Aguardando detalhamento operacional da cliente).
+**Status:** Publicada com Conteï¿½do Institucional Base (Aguardando detalhamento operacional da cliente).
 
-**Conteúdo Inserido (Blocos Gutenberg Nativos):**
-- **Heading H2**: "Administração de Imóveis com quem entende de patrimônio" + Subheadline "Segurança para proprietários, tranquilidade para inquilinos."
-- **Introdução**: Parágrafo sobre gestão responsável, transparente e humana de patrimônio.
-- **H3**: "Por que administrar seu imóvel com a Corretora Val" + Lista com 4 marcadores (Transparência, Organização, Atendimento humano, Experiência de mercado desde 1990).
-- **H3**: "O que a administração inclui" — Seção mantida vazia com comentário HTML <!-- PENDENTE DE VALIDAÇÃO: ... --> no código-fonte para detalhamento de serviços, taxas e prazos.
-- **H3**: "Como funciona" — Seção mantida vazia com comentário HTML <!-- PENDENTE DE VALIDAÇÃO: ... --> no código-fonte para detalhamento do fluxo operacional.
+**Conteï¿½do Inserido (Blocos Gutenberg Nativos):**
+- **Heading H2**: "Administraï¿½ï¿½o de Imï¿½veis com quem entende de patrimï¿½nio" + Subheadline "Seguranï¿½a para proprietï¿½rios, tranquilidade para inquilinos."
+- **Introduï¿½ï¿½o**: Parï¿½grafo sobre gestï¿½o responsï¿½vel, transparente e humana de patrimï¿½nio.
+- **H3**: "Por que administrar seu imï¿½vel com a Corretora Val" + Lista com 4 marcadores (Transparï¿½ncia, Organizaï¿½ï¿½o, Atendimento humano, Experiï¿½ncia de mercado desde 1990).
+- **H3**: "O que a administraï¿½ï¿½o inclui" ï¿½ Seï¿½ï¿½o mantida vazia com comentï¿½rio HTML <!-- PENDENTE DE VALIDAï¿½ï¿½O: ... --> no cï¿½digo-fonte para detalhamento de serviï¿½os, taxas e prazos.
+- **H3**: "Como funciona" ï¿½ Seï¿½ï¿½o mantida vazia com comentï¿½rio HTML <!-- PENDENTE DE VALIDAï¿½ï¿½O: ... --> no cï¿½digo-fonte para detalhamento do fluxo operacional.
 - **H3**: "Quer saber mais?" + CTAs "Falar no WhatsApp" (cv-btn cv-btn--gold) e "Enviar mensagem" (cv-btn cv-btn--ghost).
 
-**Governança:** A página está com a estrutura institucional completa no ar, sem conteúdos inventados ou placeholders visíveis, aguardando definições operacionais da Sra. Valdete.
+**Governanï¿½a:** A pï¿½gina estï¿½ com a estrutura institucional completa no ar, sem conteï¿½dos inventados ou placeholders visï¿½veis, aguardando definiï¿½ï¿½es operacionais da Sra. Valdete.
 
-### 2026-08-11 — Correção de Defeitos e Padronização Gutenberg da Página "Administração" (ID 13)
+### 2026-08-11 ï¿½ Correï¿½ï¿½o de Defeitos e Padronizaï¿½ï¿½o Gutenberg da Pï¿½gina "Administraï¿½ï¿½o" (ID 13)
 
-**Diagnóstico e Solução de Problemas:**
-1. **Duplicação de Conteúdo:** Resolvida. A duplicação ocorreu durante a execução da atualização anterior onde o conteúdo foi concatenado. O post_content foi resetado e substituído por uma única ocorrência de cada bloco.
+**Diagnï¿½stico e Soluï¿½ï¿½o de Problemas:**
+1. **Duplicaï¿½ï¿½o de Conteï¿½do:** Resolvida. A duplicaï¿½ï¿½o ocorreu durante a execuï¿½ï¿½o da atualizaï¿½ï¿½o anterior onde o conteï¿½do foi concatenado. O post_content foi resetado e substituï¿½do por uma ï¿½nica ocorrï¿½ncia de cada bloco.
 2. **Link de WhatsApp:** PENDENTE DE VALIDAÃ‡ÃƒO: nÃºmero de WhatsApp ainda nÃ£o confirmado pela cliente. Placeholder atual: 554733000000 (idÃªntico ao utilizado no header e footer). Substituir em TODOS os locais assim que a Valdete fornecer o nÃºmero real.
-3. **URL Relativa:** Substituída a URL absoluta hardcoded pelo caminho relativo /contato/ no botão "Enviar mensagem".
-4. **Sintaxe Gutenberg dos Comentários Pendentes:** Os comentários HTML foram encapsulados no wrapper correto (<!-- wp:paragraph --><p><!-- PENDENTE DE VALIDAÇÃO: ... --></p><!-- /wp:paragraph -->), eliminando qualquer risco de erro de bloco inválido no WP-Admin.
-5. **Estilo dos Botões (Opção A Aplicada):** Aplicada a Opção A adicionando className: "cv-btn cv-btn--gold" e cv-btn cv-btn--ghost aos blocos nativos wp:button. Adicionado suporte explícito no ssets/css/main.css garantindo que os botões Gutenberg herdem a identidade visual Boutique (Ouro e Roxo Ghost) com hover e tipografia idênticos ao Hero do site.
-6. **Espaçamento de Seções Pendentes:** Adicionadas regras de respiro em main.css (.cv-page-content p:empty e .cv-page-content h3 + h3), garantindo distância vertical harmoniosa de ~76px entre os headings H3 consecutivos mesmo sem conteúdo visível.
+3. **URL Relativa:** Substituï¿½da a URL absoluta hardcoded pelo caminho relativo /contato/ no botï¿½o "Enviar mensagem".
+4. **Sintaxe Gutenberg dos Comentï¿½rios Pendentes:** Os comentï¿½rios HTML foram encapsulados no wrapper correto (<!-- wp:paragraph --><p><!-- PENDENTE DE VALIDAï¿½ï¿½O: ... --></p><!-- /wp:paragraph -->), eliminando qualquer risco de erro de bloco invï¿½lido no WP-Admin.
+5. **Estilo dos Botï¿½es (Opï¿½ï¿½o A Aplicada):** Aplicada a Opï¿½ï¿½o A adicionando className: "cv-btn cv-btn--gold" e cv-btn cv-btn--ghost aos blocos nativos wp:button. Adicionado suporte explï¿½cito no ssets/css/main.css garantindo que os botï¿½es Gutenberg herdem a identidade visual Boutique (Ouro e Roxo Ghost) com hover e tipografia idï¿½nticos ao Hero do site.
+6. **Espaï¿½amento de Seï¿½ï¿½es Pendentes:** Adicionadas regras de respiro em main.css (.cv-page-content p:empty e .cv-page-content h3 + h3), garantindo distï¿½ncia vertical harmoniosa de ~76px entre os headings H3 consecutivos mesmo sem conteï¿½do visï¿½vel.
 
-### 2026-08-11 — Correção de Hover em Botões Gutenberg e Documentação do WhatsApp
+### 2026-08-11 ï¿½ Correï¿½ï¿½o de Hover em Botï¿½es Gutenberg e Documentaï¿½ï¿½o do WhatsApp
 
-**1. Hover em Botões Gutenberg (.cv-btn--ghost / .cv-btn--gold / .cv-btn--primary):**
-- **Causa Raiz Exata:** As regras adicionadas anteriormente utilizavam !important apenas em algumas propriedades e não em outras, e utilizavam 	ransition: all genérico. Durante o hover, o navegador transicionava o ackground-color e o color em instantes sutilmente desalinhados, mantendo temporariamente o texto com a mesma cor do fundo (roxo sobre roxo no .cv-btn--ghost).
-- **Correção:** Removida a dependência de !important. Aumentada a especificidade composta de forma natural (ex: .cv-page-content .wp-block-button .wp-block-button__link.cv-btn--ghost), superando as regras nativas do Gutenberg (0,3,2) vs (0,1,1).
-- **Transição Sincronizada:** Declarada transição explícita 	ransition: background-color var(--cv-transition), color var(--cv-transition), border-color var(--cv-transition), transform var(--cv-transition), box-shadow var(--cv-transition); com o mesmo timing  .2s ease para todas as propriedades de cor, garantindo que o texto nunca fique invisível em nenhum frame de transição.
+**1. Hover em Botï¿½es Gutenberg (.cv-btn--ghost / .cv-btn--gold / .cv-btn--primary):**
+- **Causa Raiz Exata:** As regras adicionadas anteriormente utilizavam !important apenas em algumas propriedades e nï¿½o em outras, e utilizavam 	ransition: all genï¿½rico. Durante o hover, o navegador transicionava o ackground-color e o color em instantes sutilmente desalinhados, mantendo temporariamente o texto com a mesma cor do fundo (roxo sobre roxo no .cv-btn--ghost).
+- **Correï¿½ï¿½o:** Removida a dependï¿½ncia de !important. Aumentada a especificidade composta de forma natural (ex: .cv-page-content .wp-block-button .wp-block-button__link.cv-btn--ghost), superando as regras nativas do Gutenberg (0,3,2) vs (0,1,1).
+- **Transiï¿½ï¿½o Sincronizada:** Declarada transiï¿½ï¿½o explï¿½cita 	ransition: background-color var(--cv-transition), color var(--cv-transition), border-color var(--cv-transition), transform var(--cv-transition), box-shadow var(--cv-transition); com o mesmo timing  .2s ease para todas as propriedades de cor, garantindo que o texto nunca fique invisï¿½vel em nenhum frame de transiï¿½ï¿½o.
 
-**2. Governança do Número de WhatsApp:**
-- Atualizado o registro no SAAS_MASTER_CONTEXT.md (Seção 31 - Decisões Pendentes e Changelog) explicitando que 554733000000 é um **placeholder temporário não validado** e não o número oficial.
-- Marcado como item de Alta Prioridade para substituição global assim que a cliente fornecer o número real.
+**2. Governanï¿½a do Nï¿½mero de WhatsApp:**
+- Atualizado o registro no SAAS_MASTER_CONTEXT.md (Seï¿½ï¿½o 31 - Decisï¿½es Pendentes e Changelog) explicitando que 554733000000 ï¿½ um **placeholder temporï¿½rio nï¿½o validado** e nï¿½o o nï¿½mero oficial.
+- Marcado como item de Alta Prioridade para substituiï¿½ï¿½o global assim que a cliente fornecer o nï¿½mero real.
 
-### 2026-08-11 — Conteúdo Institucional da Página "Temporada" (ID 12, /temporada)
+### 2026-08-11 ï¿½ Conteï¿½do Institucional da Pï¿½gina "Temporada" (ID 12, /temporada)
 
-**Status:** Publicada com Conteúdo Institucional Base (Aguardando detalhamento operacional de processo, valores e condições da cliente).
+**Status:** Publicada com Conteï¿½do Institucional Base (Aguardando detalhamento operacional de processo, valores e condiï¿½ï¿½es da cliente).
 
-**Conteúdo Inserido (Blocos Gutenberg Nativos):**
-- **Heading H2**: "Temporada com organização, experiência e rentabilidade" + Subheadline "Seu imóvel bem cuidado, e seus hóspedes bem recebidos."
-- **Introdução**: Parágrafo institucional sobre organização, agilidade e cuidado nos detalhes da operação de temporada.
-- **H3**: "Por que locar por temporada com a Corretora Val" + Lista de 5 marcadores (Foco em rentabilidade, Experiência para o hóspede, Organização, Atendimento humano, Experiência de mercado desde 1990).
-- **H3**: "Como funciona a temporada com a Corretora Val" — Mantida com o wrapper de parágrafo válido e o comentário HTML <!-- PENDENTE DE VALIDAÇÃO: ... --> no código-fonte.
-- **H3**: "Valores e condições" — Mantida com o wrapper de parágrafo válido e o comentário HTML <!-- PENDENTE DE VALIDAÇÃO: ... --> no código-fonte.
+**Conteï¿½do Inserido (Blocos Gutenberg Nativos):**
+- **Heading H2**: "Temporada com organizaï¿½ï¿½o, experiï¿½ncia e rentabilidade" + Subheadline "Seu imï¿½vel bem cuidado, e seus hï¿½spedes bem recebidos."
+- **Introduï¿½ï¿½o**: Parï¿½grafo institucional sobre organizaï¿½ï¿½o, agilidade e cuidado nos detalhes da operaï¿½ï¿½o de temporada.
+- **H3**: "Por que locar por temporada com a Corretora Val" + Lista de 5 marcadores (Foco em rentabilidade, Experiï¿½ncia para o hï¿½spede, Organizaï¿½ï¿½o, Atendimento humano, Experiï¿½ncia de mercado desde 1990).
+- **H3**: "Como funciona a temporada com a Corretora Val" ï¿½ Mantida com o wrapper de parï¿½grafo vï¿½lido e o comentï¿½rio HTML <!-- PENDENTE DE VALIDAï¿½ï¿½O: ... --> no cï¿½digo-fonte.
+- **H3**: "Valores e condiï¿½ï¿½es" ï¿½ Mantida com o wrapper de parï¿½grafo vï¿½lido e o comentï¿½rio HTML <!-- PENDENTE DE VALIDAï¿½ï¿½O: ... --> no cï¿½digo-fonte.
 - **H3**: "Quer saber mais?" + CTAs "Falar no WhatsApp" (cv-btn cv-btn--gold) e "Enviar mensagem" (cv-btn cv-btn--ghost com link relativo /contato/).
 
 **Auditoria de Qualidade:**
-- **Zero duplicação**: Contagem estrita de H2 = 1 e H3 = 4 no banco de dados e no HTML renderizado.
-- **Sintaxe Gutenberg 100% Válida**: Blocos sem avisos de invalidação no WP-Admin.
+- **Zero duplicaï¿½ï¿½o**: Contagem estrita de H2 = 1 e H3 = 4 no banco de dados e no HTML renderizado.
+- **Sintaxe Gutenberg 100% Vï¿½lida**: Blocos sem avisos de invalidaï¿½ï¿½o no WP-Admin.
 
-### 2026-08-11 — Regra de Governança DevOps: Remoção e Ignoração da Pasta scratch/ no Git
+### 2026-08-11 ï¿½ Regra de Governanï¿½a DevOps: Remoï¿½ï¿½o e Ignoraï¿½ï¿½o da Pasta scratch/ no Git
 
-**Convenção DevOps Definida:**
-- A pasta scratch/ na raiz do projeto é destinada exclusivamente a scripts PHP utilitários pontuais ou de uso único que simulam comandos WP-CLI no ambiente local de desenvolvimento.
+**Convenï¿½ï¿½o DevOps Definida:**
+- A pasta scratch/ na raiz do projeto ï¿½ destinada exclusivamente a scripts PHP utilitï¿½rios pontuais ou de uso ï¿½nico que simulam comandos WP-CLI no ambiente local de desenvolvimento.
 - **Regra:** A pasta scratch/ **nunca deve ser versionada no Git**. Adicionada a regra scratch/ no .gitignore.
-- Todos os arquivos anteriormente versionados em scratch/ foram removidos do índice do Git (git rm --cached).
-- Scripts descartáveis de uso único aplicados no banco foram removidos do disco. Permaneceram apenas utilitários reutilizáveis de diagnóstico local (check_all_pages.php e check_menus.php), que continuam ignorados pelo Git.
+- Todos os arquivos anteriormente versionados em scratch/ foram removidos do ï¿½ndice do Git (git rm --cached).
+- Scripts descartï¿½veis de uso ï¿½nico aplicados no banco foram removidos do disco. Permaneceram apenas utilitï¿½rios reutilizï¿½veis de diagnï¿½stico local (check_all_pages.php e check_menus.php), que continuam ignorados pelo Git.
